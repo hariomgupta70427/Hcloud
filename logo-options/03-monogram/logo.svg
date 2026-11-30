@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <title>HCloud — The H</title>
+  <!-- A letterform, MEGA-style: two ink pillars joined by one pine crossbar.
+       No pictogram at all — the initial is the mark, and it is unmistakable
+       at favicon size. -->
+  <rect x="9" y="8" width="5.5" height="24" rx="2.75" fill="var(--hc-ink, #191612)"/>
+  <rect x="25.5" y="8" width="5.5" height="24" rx="2.75" fill="var(--hc-ink, #191612)"/>
+  <rect x="9" y="17.5" width="22" height="5" rx="2.5" fill="var(--hc-accent-strong, #166534)"/>
+</svg>

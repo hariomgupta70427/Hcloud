@@ -12,7 +12,7 @@ interface ImportMeta {
 declare global {
     interface Window {
         // Buffer is intentionally absent — see src/polyfills.ts.
-        process: any;
+        process: unknown;
     }
 }
 

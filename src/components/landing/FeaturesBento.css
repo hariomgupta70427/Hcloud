@@ -1,0 +1,78 @@
+/* Features bento — Ink & Pine restyle of the Magic UI Bento Grid.
+   No gradients, no off-palette accent colours: one ink glyph per card
+   on plain paper, pine used only for the eyebrow. */
+
+.hc-bento {
+    padding: 72px 24px;
+    background: var(--hc-bg);
+    color: var(--hc-text);
+}
+
+.hc-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.hc-bento-card {
+    min-height: 168px;
+    padding: 20px;
+    border: 1px solid var(--hc-border);
+    border-radius: 12px;
+    background: var(--hc-surface);
+}
+
+.hc-bento-card:hover {
+    border-color: var(--hc-border-strong);
+}
+
+.hc-bento-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 14px;
+    border: 1px solid var(--hc-border);
+    border-radius: 8px;
+    background: var(--hc-surface-2);
+    color: var(--hc-text);
+}
+
+.hc-bento-title {
+    margin: 0 0 8px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    color: var(--hc-text);
+}
+
+.hc-bento-body {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--hc-text-2);
+}
+
+@media (max-width: 1023px) {
+    .hc-bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .hc-bento {
+        padding: 56px 16px;
+    }
+
+    .hc-bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hc-bento-card {
+        min-height: 0;
+    }
+}

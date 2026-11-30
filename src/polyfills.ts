@@ -16,9 +16,10 @@ import process from 'process';
  * which is correct. Do not re-add a Buffer global.
  */
 if (typeof window !== 'undefined') {
-    (window as any).global = window;
+    const w = window as unknown as Record<string, unknown>;
+    w.global = window;
 
-    if (!window.process) {
-        (window as any).process = process;
+    if (!w.process) {
+        w.process = process;
     }
 }

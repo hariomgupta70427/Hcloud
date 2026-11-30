@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <title>HCloud — The Vault (favicon, 16px)</title>
+  <!-- 16px cut: heavier arch, keyhole reduced to its dot. -->
+  <rect width="40" height="40" rx="9" fill="#191612"/>
+  <path d="M11 34 V19 A9 9 0 0 1 29 19 V34" stroke="#FAF8F5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M7 34 H33" stroke="#FAF8F5" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="20" cy="23" r="3.6" fill="#22C55E"/>
+</svg>

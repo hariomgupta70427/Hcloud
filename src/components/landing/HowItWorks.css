@@ -1,0 +1,156 @@
+/* How it works — Ink & Pine restyle of the Magic UI Animated Beam.
+   The beam is pine on a muted track. Nothing else. */
+
+.hc-how {
+    padding: 72px 24px;
+    background: var(--hc-bg);
+    color: var(--hc-text);
+}
+
+.hc-how-diagram {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Beam SVG: overlays only the 96px node row at the top of the steps. */
+.hc-beam {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 96px;
+    pointer-events: none;
+}
+
+.hc-beam-svg {
+    display: block;
+    width: 100%;
+    height: 96px;
+    overflow: visible;
+}
+
+.hc-beam-track {
+    fill: none;
+    stroke: var(--hc-border);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+}
+
+.hc-beam-flow {
+    fill: none;
+    stroke: var(--hc-accent);
+    stroke-width: 2;
+    stroke-dasharray: 6 14;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    animation: hc-beam-flow 2.4s linear infinite;
+}
+
+.hc-beam-flow-reverse {
+    animation-direction: reverse;
+}
+
+@keyframes hc-beam-flow {
+    to {
+        stroke-dashoffset: -40;
+    }
+}
+
+.hc-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hc-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hc-step-node {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 16px 0;
+    border: 1px solid var(--hc-border);
+    border-radius: 50%;
+    background: var(--hc-surface);
+    color: var(--hc-text);
+    box-shadow: var(--hc-shadow);
+}
+
+.hc-step-centre .hc-step-node {
+    width: 80px;
+    height: 80px;
+    margin: 8px 0;
+    border-color: var(--hc-accent-border);
+    background: var(--hc-accent-soft);
+    color: var(--hc-accent);
+}
+
+.hc-step-number {
+    margin: 0 0 8px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--hc-text-3);
+}
+
+.hc-step-title {
+    margin: 0 0 8px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--hc-text);
+}
+
+.hc-step-body {
+    max-width: 260px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--hc-text-2);
+}
+
+@media (max-width: 767px) {
+    .hc-how {
+        padding: 56px 16px;
+    }
+
+    /* Beam geometry breaks on narrow reflows — replace it, don't squeeze it. */
+    .hc-beam {
+        display: none;
+    }
+
+    .hc-steps {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .hc-step {
+        padding: 8px 0;
+    }
+
+    /* Plain pine line between the stacked steps. */
+    .hc-step:not(:last-child)::after {
+        content: '';
+        display: block;
+        width: 2px;
+        height: 28px;
+        margin-top: 20px;
+        background: var(--hc-accent);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hc-beam-flow {
+        animation: none;
+    }
+}

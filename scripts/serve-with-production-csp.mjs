@@ -29,21 +29,102 @@ const TYPES = {
     '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
     '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
     '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json',
+    /*
+     * 🔴 application/wasm IS REQUIRED, not cosmetic. `WebAssembly.instantiateStreaming`
+     * rejects any other type outright. @mtcute/web then falls back to buffering the whole
+     * module and calling `WebAssembly.instantiate` — which works, but silently drops the
+     * streaming compile on the app's hot path. Vercel sets this type itself; this line is
+     * what stops the local preview from being more forgiving than production.
+     */
+    '.wasm': 'application/wasm',
+    '.map': 'application/json', '.txt': 'text/plain; charset=utf-8',
+    '.woff2': 'font/woff2', '.woff': 'font/woff',
+    '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif',
 };
+
+/**
+ * A path that names a file gets a 404 — never index.html.
+ *
+ * 🔴 THE BUG THIS FIXES. The SPA fallback used to apply to EVERY miss, so a request for
+ * `/assets/mtcute-simd-<hash>.wasm` whose hash was no longer on disk (a stale tab, a
+ * half-finished rebuild) came back as `index.html` with status **200**. mtcute's loader
+ * does a plain `fetch`, which does not throw on a miss, and hands the body to
+ * `WebAssembly.instantiate` — reported as
+ *
+ *     expected magic word 00 61 73 6d, found 3c 21 64 6f @+0
+ *
+ * `3c 21 64 6f` is `<!do`. A missing file presented itself as a corrupt WASM module and
+ * cost a full debugging round. Same reasoning as the STREAM_PREFIX exclusion below: an
+ * asset miss must say it is a miss. Extensionless paths are real SPA routes (`/lab/account`)
+ * and still fall through to index.html.
+ */
+const NAMES_A_FILE = /\.[a-z0-9]+$/i;
 
 /** Marks our responses so an existing server can be recognised as this script. */
 const SIGNATURE = 'hcloud-csp-preview';
 
+/**
+ * Bumped whenever the SERVING BEHAVIOUR of this script changes.
+ *
+ * The reuse path below exits 0 when it finds an instance of this script already on the
+ * port, which is right when only dist/ changed -- it is read from disk per request. It
+ * is WRONG when this script itself changed: a "restart" then silently keeps the old
+ * behaviour, and the change appears not to work. That cost a debugging round on the
+ * /hcloud-stream fallback fix, so the version is now advertised and compared.
+ */
+const SCRIPT_VERSION = '3';
+
+/**
+ * Stream URLs are served by the Service Worker, never by a server.
+ *
+ * Excluded from the SPA fallback deliberately: with the fallback applied, a request
+ * made before the worker takes control returns index.html with status 200, and a
+ * <video> element reports that as a decode failure. A 404 says what actually
+ * happened. Mirrors the `vercel.json` rewrite exclusion.
+ */
+const STREAM_PREFIX = '/hcloud-stream/';
+
 const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://x');
+    if (url.pathname.startsWith(STREAM_PREFIX)) {
+        res.statusCode = 404;
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        res.setHeader('X-Served-By', SIGNATURE);
+        res.setHeader('X-Preview-Script-Version', SCRIPT_VERSION);
+        res.end(
+            'HCloud stream URLs are served by the Service Worker. Getting this means the worker ' +
+            'is not controlling the page yet — open /lab/files and reload once.\n'
+        );
+        return;
+    }
     let p = join(ROOT, decodeURIComponent(url.pathname));
-    if (!existsSync(p) || statSync(p).isDirectory()) p = join(ROOT, 'index.html'); // SPA fallback
+    const missing = !existsSync(p) || statSync(p).isDirectory();
+
+    // A miss on a path that names a file is a 404. Only real SPA routes fall back.
+    if (missing && NAMES_A_FILE.test(url.pathname)) {
+        res.statusCode = 404;
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store');
+        res.setHeader('X-Served-By', SIGNATURE);
+        res.setHeader('X-Preview-Script-Version', SCRIPT_VERSION);
+        res.end(
+            `Not found: ${url.pathname}\n\n` +
+            `This path names a file, so it is NOT served index.html — a missing asset that ` +
+            `answered 200 with an HTML body is what produced "expected magic word 00 61 73 6d, ` +
+            `found 3c 21 64 6f" from WebAssembly.instantiate.\n` +
+            `If this is a hashed asset, the tab is holding a bundle newer than dist/. Rebuild ` +
+            `(npm run build) and hard-reload.\n`
+        );
+        return;
+    }
+    if (missing) p = join(ROOT, 'index.html'); // SPA route
     const body = readFileSync(p);
     res.setHeader('Content-Type', TYPES[extname(p)] ?? 'application/octet-stream');
     // Same policy Vercel applies to non-/api paths.
     res.setHeader('Content-Security-Policy', CSP);
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
     res.setHeader('X-Served-By', SIGNATURE);
+    res.setHeader('X-Preview-Script-Version', SCRIPT_VERSION);
     res.end(body);
 });
 
@@ -60,9 +141,22 @@ server.on('error', async (err) => {
     }
 
     const existing = await probe(PORT);
-    if (existing === SIGNATURE) {
+    if (existing.signature === SIGNATURE) {
+        if (existing.version !== SCRIPT_VERSION) {
+            // Refuse rather than reuse: the running instance predates this script, so
+            // reusing it would silently serve the old behaviour and make a fix look
+            // ineffective. That cost a debugging round on the /hcloud-stream fallback.
+            console.error(
+                `[serve:csp] a STALE instance of this script holds http://localhost:${PORT}.\n` +
+                `            running: v${existing.version ?? 'unknown (pre-versioning)'}    this script: v${SCRIPT_VERSION}\n` +
+                `            dist/ is read from disk per request, so a REBUILD needs no restart — but a change\n` +
+                `            to this script does. Kill it and start again:\n` +
+                `              netstat -ano | findstr :${PORT}      then  taskkill /PID <pid> /F`
+            );
+            process.exit(1);
+        }
         console.log(
-            `[serve:csp] already running on http://localhost:${PORT} (this same script) — reusing it.\n` +
+            `[serve:csp] already running on http://localhost:${PORT} (this same script, v${SCRIPT_VERSION}) — reusing it.\n` +
             `            It serves dist/ from disk on every request, so a rebuild is picked up automatically.`
         );
         process.exit(0);
@@ -76,17 +170,21 @@ server.on('error', async (err) => {
     process.exit(1);
 });
 
-/** Returns the X-Served-By value of whatever holds the port, or null. */
+/** Identity of whatever holds the port: its signature and its script version. */
 function probe(port) {
     return new Promise((resolve) => {
+        const none = { signature: null, version: null };
         const req = http.get({ host: '127.0.0.1', port, path: '/', timeout: 1500 }, (res) => {
             res.resume();
-            resolve(res.headers['x-served-by'] ?? null);
+            resolve({
+                signature: res.headers['x-served-by'] ?? null,
+                version: res.headers['x-preview-script-version'] ?? null,
+            });
         });
-        req.on('error', () => resolve(null));
+        req.on('error', () => resolve(none));
         req.on('timeout', () => {
             req.destroy();
-            resolve(null);
+            resolve(none);
         });
     });
 }

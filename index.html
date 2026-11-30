@@ -3,40 +3,61 @@
 
 <head>
   <meta charset="UTF-8" />
+  <!-- Theme boot (round 8, 29 Nov 2026, item e): set the dark/light class
+       on <html> BEFORE first paint, so a fresh visitor (default dark)
+       never flashes light while the app bundle loads. Mirrors
+       ThemeProvider exactly (storageKey 'hcloud-theme', default 'dark',
+       'system' resolved via matchMedia); the provider's effect re-applies
+       the same class after mount, idempotently. Stored choices win, as
+       designed — this only fixes the first paint, it does not change
+       the resolution. -->
+  <script>
+    try {
+      var __hcTheme = localStorage.getItem('hcloud-theme') || 'dark';
+      if (__hcTheme === 'system') {
+        __hcTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.classList.add(__hcTheme === 'dark' ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <!--
+    Pinch-zoom must stay enabled: `maximum-scale=1.0, user-scalable=no` disables it
+    and fails WCAG 2.1 SC 1.4.4 (Resize text / zoom). Do not re-add.
+  -->
   <meta name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>HCloud - Unlimited Cloud Storage</title>
-  <meta name="description" content="HCloud - Enterprise-grade unlimited cloud storage platform" />
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HCloud — Free cloud storage of your own</title>
+  <meta name="description" content="HCloud turns your own private storage into a free cloud drive. Upload, stream and share files — no signup, no servers of ours, no per-file size limit (files stream in 1 GiB chunks)." />
   <meta name="author" content="HCloud" />
 
   <!-- PWA Meta Tags -->
-  <meta name="theme-color" content="#6366f1" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#191612" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="HCloud" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="application-name" content="HCloud" />
-  <meta name="msapplication-TileColor" content="#6366f1" />
+  <meta name="msapplication-TileColor" content="#191612" />
   <meta name="msapplication-config" content="/browserconfig.xml" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="HandheldFriendly" content="true" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="HCloud - Unlimited Cloud Storage" />
-  <meta property="og:description" content="Store your files infinitely with enterprise-grade security" />
+  <!-- Open Graph (no og:image until a real asset exists in public/ — a dead
+       image reference is worse than none) -->
+  <meta property="og:title" content="HCloud — Free cloud storage of your own" />
+  <meta property="og:description" content="Upload, stream and share files from your own private storage. No signup, no servers of ours." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="/og-image.png" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@HCloud" />
-  <meta name="twitter:image" content="/twitter-image.png" />
 
   <!-- Icons -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/favicon.svg" />
-  <link rel="mask-icon" href="/favicon.svg" color="#6366f1" />
+  <link rel="mask-icon" href="/favicon.svg" color="#191612" />
 
   <!-- PWA Manifest -->
   <link rel="manifest" href="/manifest.json" />

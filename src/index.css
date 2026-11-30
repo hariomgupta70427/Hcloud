@@ -4,118 +4,39 @@
 
 /* HCloud Design System - Modern Cloud Storage */
 
-@layer base {
-  :root {
-    /* Light Theme */
-    --background: 210 20% 98%;
-    --foreground: 222 47% 11%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-
-    /* Rose Primary - #d16d7f */
-    --primary: 351 52% 63%;
-    --primary-foreground: 0 0% 100%;
-    --primary-hover: 351 52% 53%;
-
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-
-    --accent: 210 40% 96%;
-    --accent-foreground: 222 47% 11%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --success: 142 71% 45%;
-    --success-foreground: 0 0% 100%;
-
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
-
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 351 52% 63%;
-
-    --radius: 0.75rem;
-
-    /* Sidebar */
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5% 26%;
-    --sidebar-primary: 351 52% 63%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 5% 96%;
-    --sidebar-accent-foreground: 240 6% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 351 52% 63%;
-
-    /* Custom HCloud tokens */
-    --gradient-start: 351 52% 63%;
-    --gradient-end: 280 60% 50%;
-    --glass-bg: 0 0% 100% / 0.8;
-    --glass-border: 0 0% 100% / 0.2;
-  }
-
-  .dark {
-    /* Dark Theme */
-    --background: 222 47% 3%;
-    --foreground: 210 40% 96%;
-
-    --card: 222 47% 6%;
-    --card-foreground: 210 40% 96%;
-
-    --popover: 222 47% 6%;
-    --popover-foreground: 210 40% 96%;
-
-    /* Rose Primary - slightly brighter in dark */
-    --primary: 351 60% 65%;
-    --primary-foreground: 0 0% 100%;
-    --primary-hover: 351 60% 55%;
-
-    --secondary: 217 33% 12%;
-    --secondary-foreground: 210 40% 96%;
-
-    --muted: 217 33% 12%;
-    --muted-foreground: 215 20% 55%;
-
-    --accent: 217 33% 17%;
-    --accent-foreground: 210 40% 96%;
-
-    --destructive: 0 63% 45%;
-    --destructive-foreground: 210 40% 98%;
-
-    --success: 142 71% 40%;
-    --success-foreground: 0 0% 100%;
-
-    --warning: 38 92% 45%;
-    --warning-foreground: 0 0% 100%;
-
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 351 60% 65%;
-
-    /* Sidebar Dark */
-    --sidebar-background: 222 47% 4%;
-    --sidebar-foreground: 240 5% 96%;
-    --sidebar-primary: 351 60% 65%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 4% 12%;
-    --sidebar-accent-foreground: 240 5% 96%;
-    --sidebar-border: 240 4% 12%;
-    --sidebar-ring: 351 60% 65%;
-
-    /* Custom HCloud tokens - dark */
-    --gradient-start: 351 60% 55%;
-    --gradient-end: 280 70% 45%;
-    --glass-bg: 222 47% 6% / 0.8;
-    --glass-border: 0 0% 100% / 0.1;
-  }
+/* ── Bundled type (Ink & Pine, HCLOUD-DESIGN-RESEARCH.md §3) ───────────────
+   Fraunces (display serif, variable) + IBM Plex Sans (body, variable) +
+   IBM Plex Mono (metadata, static instances). Bundled in public/fonts/ so
+   nothing is fetched at runtime and the CSP (font-src 'self') already
+   allows them. The variable files carry their whole weight axis, so one
+   @font-face with a weight range serves every weight the UI uses. */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/plex-sans.woff2') format('woff2');
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/plex-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/plex-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
 
 @layer base {
@@ -125,6 +46,7 @@
 
   body {
     @apply bg-background text-foreground antialiased;
+    font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 
@@ -147,201 +69,6 @@
   }
 }
 
-@layer components {
-
-  /* Glass morphism effect */
-  .glass {
-    @apply bg-card/80 backdrop-blur-xl border border-border/50;
-  }
-
-  .glass-dark {
-    @apply bg-card/60 backdrop-blur-2xl border border-white/10;
-  }
-
-  /* Gradient backgrounds */
-  .gradient-primary {
-    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
-  }
-
-  .gradient-mesh {
-    background:
-      radial-gradient(at 40% 20%, hsl(351 60% 55% / 0.3) 0px, transparent 50%),
-      radial-gradient(at 80% 0%, hsl(280 70% 45% / 0.25) 0px, transparent 50%),
-      radial-gradient(at 0% 50%, hsl(351 60% 65% / 0.2) 0px, transparent 50%),
-      radial-gradient(at 80% 50%, hsl(280 60% 50% / 0.15) 0px, transparent 50%),
-      radial-gradient(at 0% 100%, hsl(351 70% 50% / 0.2) 0px, transparent 50%),
-      radial-gradient(at 80% 100%, hsl(280 50% 60% / 0.15) 0px, transparent 50%);
-  }
-
-  /* Animated gradient orbs */
-  .orb {
-    @apply absolute rounded-full blur-3xl opacity-50 animate-pulse;
-  }
-
-  .orb-1 {
-    background: radial-gradient(circle, hsl(351 60% 55% / 0.4) 0%, transparent 70%);
-    animation: float 8s ease-in-out infinite;
-  }
-
-  .orb-2 {
-    background: radial-gradient(circle, hsl(280 60% 50% / 0.35) 0%, transparent 70%);
-    animation: float 10s ease-in-out infinite reverse;
-  }
-
-  .orb-3 {
-    background: radial-gradient(circle, hsl(220 70% 50% / 0.3) 0%, transparent 70%);
-    animation: float 12s ease-in-out infinite;
-  }
-
-  /* File card hover effect */
-  .file-card {
-    @apply relative overflow-hidden rounded-xl border border-border bg-card transition-all duration-300;
-  }
-
-  .file-card:hover {
-    @apply border-primary/50 shadow-lg shadow-primary/5;
-    transform: translateY(-2px);
-  }
-
-  /* Upload zone */
-  .upload-zone {
-    @apply relative border-2 border-dashed border-border rounded-xl transition-all duration-300;
-  }
-
-  .upload-zone:hover,
-  .upload-zone.drag-active {
-    @apply border-primary bg-primary/5;
-  }
-
-  /* Sidebar item */
-  .sidebar-item {
-    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground transition-all duration-200;
-  }
-
-  .sidebar-item:hover {
-    @apply bg-accent text-accent-foreground;
-  }
-
-  .sidebar-item.active {
-    @apply bg-primary/10 text-primary font-medium;
-  }
-
-  /* Auth card */
-  .auth-card {
-    @apply w-full max-w-md p-8 rounded-2xl bg-card border border-border shadow-2xl shadow-black/5;
-  }
-
-  /* Glass card — premium frosted container */
-  .glass-card {
-    @apply bg-card/70 backdrop-blur-xl border border-border/50 rounded-2xl shadow-xl;
-  }
-
-  /* Hover lift — interactive elevation on hover */
-  .hover-lift {
-    @apply transition-all duration-300 ease-out;
-  }
-
-  .hover-lift:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px hsl(var(--foreground) / 0.08);
-  }
-
-  /* Auth container layout */
-  .auth-container {
-    @apply relative;
-  }
-
-  /* Input focus ring */
-  .input-focus {
-    @apply focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200;
-  }
-
-  /* Shadow glow for brand elements */
-  .shadow-glow {
-    box-shadow: 0 4px 20px hsl(var(--primary) / 0.3);
-  }
-}
-
-@layer utilities {
-
-  /* Text gradient */
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
-  }
-
-  /* Smooth transitions */
-  .transition-base {
-    @apply transition-all duration-200 ease-out;
-  }
-
-  .transition-smooth {
-    @apply transition-all duration-300 ease-out;
-  }
-
-  /* Hide scrollbar but keep functionality */
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Keyframe animations */
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-
-  25% {
-    transform: translate(10px, -20px) scale(1.05);
-  }
-
-  50% {
-    transform: translate(-5px, -10px) scale(0.95);
-  }
-
-  75% {
-    transform: translate(-10px, 5px) scale(1.02);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.shimmer {
-  background: linear-gradient(90deg,
-      hsl(var(--muted)) 0%,
-      hsl(var(--muted-foreground) / 0.1) 50%,
-      hsl(var(--muted)) 100%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s ease-in-out infinite;
-}
-
-@keyframes gradient-shift {
-
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
 /* ======================== */
 /* Mobile PWA Native Feel   */
 /* ======================== */
@@ -358,8 +85,25 @@ body {
 }
 
 /* Smooth momentum scrolling on iOS */
-.scroll-smooth {
-  -webkit-overflow-scrolling: touch;
+/* (Tailwind's `scroll-smooth` utility covers scroll-behavior; the custom class
+   duplicates it and is unused — pruned in Phase 1.) */
+
+::selection {
+  background: hsl(var(--primary) / 0.25);
+}
+
+/* ── HCloud media player (MediaPlayer.tsx) ─────────────────────────────── */
+
+/* Center play button entrance. */
+@keyframes player-pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Audio cover equalizer bars while playing. */
+@keyframes player-eq {
+  0%, 100% { height: 25%; }
+  50% { height: 100%; }
 }
 
 /* Prevent text selection on UI elements */
@@ -374,162 +118,2947 @@ body {
   touch-action: manipulation;
 }
 
-/* Mobile bottom navigation */
-.mobile-bottom-nav {
-  display: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 60px;
-  background: hsl(var(--card) / 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-top: 1px solid hsl(var(--border));
-  z-index: 50;
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
-/* Show bottom nav only on mobile */
-@media (max-width: 768px) {
-  .mobile-bottom-nav {
-    display: block;
-  }
-
-  /* Hide sidebar on mobile when bottom nav is visible */
-  .mobile-hide-sidebar {
-    display: none !important;
-  }
-
-  /* Add padding to main content for bottom nav */
-  .mobile-main-padding {
-    padding-bottom: calc(70px + env(safe-area-inset-bottom));
-  }
-}
-
 /* Tap highlight for native feel */
 button,
-a,
-.clickable {
+a {
   -webkit-tap-highlight-color: transparent;
 }
 
 button:active,
-a:active,
-.clickable:active {
+a:active {
   transform: scale(0.97);
-  transition: transform 0.1s ease;
+  transition: transform .15s ease-out;
 }
 
-/* Haptic-style button feedback */
-.haptic-button {
-  transition: transform 0.1s ease, opacity 0.1s ease;
+/* ============================================================ */
+/* HCloud product surfaces (drive + share) - 2026-11-07 pass    */
+/* ============================================================ */
+
+/* Loading skeleton line. */
+.skeleton {
+  @apply animate-pulse rounded-md bg-muted;
 }
 
-.haptic-button:active {
-  transform: scale(0.95);
-  opacity: 0.8;
-}
 
-/* iOS-style rubber band effect prevention */
-.no-bounce {
-  overscroll-behavior: none;
+.btn-primary,
+.btn-sm-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: hsl(var(--primary));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: none;
+  transition: background-color .15s ease-out, filter .15s ease-out, transform .15s ease-out;
 }
-
-/* Pull-to-refresh indicator styling */
-.pull-indicator {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 100;
-  pointer-events: none;
+.btn-primary:hover,
+.btn-sm-primary:hover {
+  background: hsl(var(--primary-hover));
+  filter: none;
+  transform: translateY(-1px);
+  box-shadow: none;
 }
-
-/* Loading spinner for PWA */
-.pwa-spinner {
+.btn-primary:active,
+.btn-sm-primary:active { transform: translateY(0); filter: brightness(.96); }
+.btn-primary:disabled,
+.btn-sm-primary:disabled { opacity: .5; transform: none; }
+.btn-sm-ghost,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--hc-border);
+  border-radius: 8px;
+  background: var(--hc-surface-2);
+  color: var(--hc-text);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.2;
+  box-shadow: none;
+  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out, transform .15s ease-out;
+}
+.btn-sm-ghost:hover,
+.btn-ghost:hover { background: var(--hc-surface-2); border-color: var(--hc-border-strong); transform: none; }
+.btn-sm-ghost:active,
+.btn-ghost:active { transform: translateY(1px); }
+.btn-sm-ghost:disabled,
+.btn-ghost:disabled { opacity: .5; }
+.card-premium {
+  border: 1px solid var(--hc-border);
+  border-radius: 10px;
+  background: var(--hc-surface);
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: border-color .15s ease-out;
+}
+.card-premium:hover { border-color: var(--hc-border-strong); box-shadow: none; transform: none; }
+.input-premium {
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--hc-border-strong);
+  border-radius: 8px;
+  background: var(--hc-surface-2);
+  color: var(--hc-text);
+  font-size: 12.5px;
+  transition: border-color .15s ease-out, box-shadow .15s ease-out;
+}
+.input-premium::placeholder { color: var(--hc-text-3); }
+.input-premium:focus {
+  outline: none;
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 3px var(--hc-focus);
+}
+.icon-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--hc-accent-border);
+  border-radius: 9px;
+  background: var(--hc-accent-soft);
+  color: var(--hc-accent);
+}
+.icon-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
   width: 24px;
   height: 24px;
-  border: 2px solid hsl(var(--muted));
-  border-top-color: hsl(var(--primary));
-  border-radius: 50%;
-  animation: spinner 0.8s linear infinite;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hc-text-3);
+  transition: background-color .15s ease-out, color .15s ease-out, transform .15s ease-out;
 }
-
-@keyframes spinner {
-  to {
-    transform: rotate(360deg);
-  }
+.icon-btn svg { width: 14px; height: 14px; }
+.icon-btn:hover { background: var(--hc-surface-2); color: var(--hc-text); }
+.icon-btn:active { transform: scale(.94); }
+.hc-theme-toggle { width: 32px; height: 32px; border: 1px solid var(--hc-border); border-radius: 8px; background: var(--hc-surface); color: var(--hc-text-2); }
+.hc-theme-toggle svg { width: 14px; height: 14px; }
+.icon-btn-danger:hover { background: var(--hc-danger-soft); color: var(--hc-danger); }
+.notice {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--hc-border);
+  border-radius: 10px;
+  background: var(--hc-surface-2);
+  color: var(--hc-text-2);
+  font-size: 12px;
+  line-height: 1.5;
 }
-
-/* Install prompt banner */
-.install-banner {
+.notice p { margin: 0; }
+.notice-warn { border-color: var(--hc-warning-border); background: var(--hc-warning-soft); }
+.notice-danger { border-color: var(--hc-danger-border); background: var(--hc-danger-soft); }
+.hc-notice-dismiss { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; margin: -2px -4px -2px 0; border: 0; border-radius: 6px; background: transparent; color: var(--hc-text-3); cursor: pointer; }
+.hc-notice-dismiss:hover { background: var(--hc-surface); color: var(--hc-text); }
+/* The undo countdown: tabular mono so the number does not jitter as it ticks. */
+.hc-undo-count { display: inline-grid; place-items: center; min-width: 28px; padding: 1px 6px; border-radius: 999px; background: var(--hc-surface-2); color: var(--hc-text-2); font-family: 'IBM Plex Mono', ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 11px; font-variant-numeric: tabular-nums; }
+.modal-backdrop {
   position: fixed;
-  bottom: 80px;
-  left: 16px;
-  right: 16px;
-  padding: 16px;
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
-  border-radius: 16px;
-  box-shadow: 0 8px 32px hsl(var(--foreground) / 0.15);
+  inset: 0;
   z-index: 60;
-  animation: slideUp 0.3s ease;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--hc-backdrop);
+}
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  padding: 1px 5px;
+  border: 1px solid var(--hc-border);
+  border-radius: 4px;
+  background: var(--hc-surface-2);
+  color: var(--hc-text-3);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 10px;
+}
+:focus-visible { outline: 2px solid var(--hc-focus); outline-offset: 2px; border-radius: 6px; }
+
+/* ── App shell ────────────────────────────────────────────────────────────── */
+.hc-app {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--hc-bg);
+  color: var(--foreground);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+/* Tonal layering (Drive M3E): the sidebar sits on the paper canvas, the main
+   column is the white surface — one flat slab is what made the old shell read
+   as a template. */
+.hc-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  padding: 16px 14px;
+  overflow-y: auto;
+  border-right: 1px solid var(--hc-border);
+  background: var(--hc-bg);
+}
+.hc-sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 2px 4px 18px; }
+.hc-logo { display: grid; place-items: center; flex: none; }
+.hc-logo svg { display: block; border-radius: 8px; }
+.hc-wordmark { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-size: 16px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; color: var(--hc-text); }
+.hc-upload-btn {
+  background: var(--hc-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--hc-on-ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: filter .15s ease-out, transform .15s ease-out;
+}
+.hc-upload-btn svg { width: 15px; height: 15px; }
+.hc-upload-btn:hover { filter: brightness(1.09); transform: translateY(-1px); }
+.hc-upload-btn:active { filter: brightness(.96); transform: translateY(0); }
+.hc-nav { display: flex; flex-direction: column; gap: 3px; margin-top: 18px; }
+.hc-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  height: 38px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--hc-text-2);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color .15s ease-out, color .15s ease-out;
+}
+.hc-nav-btn svg { width: 18px; height: 18px; flex: none; }
+.hc-nav-btn:hover { background: var(--hc-surface-2); color: var(--hc-text); }
+.hc-nav-btn.is-active { background: var(--hc-accent-soft); color: var(--hc-accent); font-weight: 600; }
+.hc-nav-badge {
+  margin-left: auto;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--hc-surface-2);
+  color: var(--hc-text-2);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.hc-status-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--hc-success);
+  box-shadow: 0 0 0 3px var(--hc-success-soft);
+}
+.hc-status-dot.is-offline { background: var(--hc-warning); box-shadow: 0 0 0 3px var(--hc-warning-soft); }
+/* One honest sync line under the page head. The sidebar used to repeat it, which
+   made the same fact look like two different claims. */
+.hc-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--hc-text-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.hc-status-line p { margin: 0; }
+.hc-status-sync {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hc-text-3);
+  font-size: 11px;
+  font-weight: 550;
+  transition: background-color .15s ease-out, color .15s ease-out;
+}
+.hc-status-sync:hover { background: var(--hc-surface-2); color: var(--hc-text); }
+.hc-notice-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border: 1px solid var(--hc-warning-border);
+  border-radius: 8px;
+  background: var(--hc-warning-soft);
+  color: var(--hc-text-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.hc-storage {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  margin-top: auto;
+  padding: 12px;
+  border: 1px solid var(--hc-border);
+  border-radius: 8px;
+  background: var(--hc-surface-2);
+}
+.hc-storage-top {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hc-storage-value { color: var(--hc-text); font-size: 14px; font-weight: 620; letter-spacing: -.01em; }
+.hc-storage-count { color: var(--hc-text-3); font-family: 'IBM Plex Mono', ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+/* Composition, not capacity. The old bar filled the whole width with no quota
+   behind it, so it read as "storage is full". The breakdown states what the
+   bytes ARE — stored vs still held in Trash — with each side's share of the
+   total, and no bar at all. */
+.hc-storage-breakdown { margin: 10px 0 0; }
+.hc-storage-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--hc-border);
+  color: var(--hc-text-2);
+  font-size: 11px;
+}
+.hc-storage-row span:first-child { display: inline-flex; align-items: center; gap: 5px; }
+.hc-storage-row .hc-storage-pct { color: var(--hc-text-3); font-family: 'IBM Plex Mono', ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 10.5px; }
+.hc-legend-dot { display: inline-block; width: 6px; height: 6px; border-radius: 2px; }
+.hc-legend-dot.is-stored { background: var(--hc-accent-strong); }
+.hc-legend-dot.is-trashed { background: var(--hc-text-3); opacity: .42; }
+.hc-storage-note { margin: 8px 0 0; color: var(--hc-text-3); font-size: 10.5px; line-height: 1.45; }
+.hc-sidebar-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 0;
+}
+.hc-device-note {
+  max-width: 196px;
+  margin: 0;
+  color: var(--hc-text-3);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.hc-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--hc-surface); transition: margin-right .25s ease-out; }
+/* Details pane reflows the page (live defect f): on wide screens the main
+   column makes room for the 360px pane instead of letting it cover the
+   table's Size/Modified/Actions columns. Below 1100px the pane keeps
+   overlaying — the page is too narrow to share. */
+@media (min-width: 1100px) {
+  .hc-app.has-details .hc-main { margin-right: 360px; }
+}
+.hc-topbar {
+  position: sticky;
+  /* v1.2.1 (30 Nov 2026): `top: 0` stuck the bar at the viewport's top edge
+     once scrolled — under the status bar on edge-to-edge phones (Android 15
+     enforces it). Sticking at the safe-area inset keeps the bar below the
+     status bar on every page; where the inset is 0 this is exactly `top: 0`. */
+  top: env(safe-area-inset-top);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  flex: none;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--hc-border);
+  background: var(--hc-surface);
+}
+.hc-crumbs { display: flex; min-width: 0; flex: 1 1 auto; }
+.hc-crumb-list { display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; white-space: nowrap; }
+.hc-crumb {
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hc-text-2);
+  font-size: 12px;
+  white-space: nowrap;
+  transition: background-color .15s ease-out, color .15s ease-out;
+}
+.hc-crumb:hover:not(:disabled) { background: var(--hc-surface-2); color: var(--hc-text); }
+.hc-crumb.is-current { background: var(--hc-accent-soft); color: var(--hc-accent); font-weight: 600; }
+.hc-crumb.is-drop { box-shadow: inset 0 0 0 2px hsl(var(--primary)); }
+.hc-crumb svg { flex: none; opacity: .6; }
+.hc-search { display: flex; flex: 0 1 320px; min-width: 140px; max-width: 360px; }
+.hc-search-field { position: relative; width: 100%; }
+.hc-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 30px 0 33px;
+  border: 1px solid var(--hc-border);
+  border-radius: 8px;
+  background: var(--hc-surface-2);
+  color: var(--hc-text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color .15s ease-out, box-shadow .15s ease-out;
+}
+.hc-search-input::placeholder { color: var(--hc-text-3); }
+.hc-search-input:hover { border-color: var(--hc-border-strong); }
+.hc-search-input:focus { border-color: hsl(var(--primary)); box-shadow: 0 0 0 3px var(--hc-focus); }
+.hc-search-icon { position: absolute; left: 11px; top: 10px; width: 15px; height: 15px; color: var(--hc-text-3); pointer-events: none; }
+.hc-search-kbd {
+  position: absolute;
+  right: 8px;
+  top: 9px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  border: 1px solid var(--hc-border);
+  border-radius: 5px;
+  background: var(--hc-surface);
+  color: var(--hc-text-3);
+  font-size: 10px;
+  line-height: 1;
+  pointer-events: none;
+}
+.hc-search-input:focus ~ .hc-search-kbd { opacity: 0; }
+/* The ⌘K chip inside the Search button: a static inline chip, NOT the
+   absolute .hc-search-kbd. The button has no positioned ancestor, so the
+   absolute chip escaped to the window edge and clipped. */
+.hc-kbd-inline {
+  position: static;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 2px;
+  border: 1px solid var(--hc-border);
+  border-radius: 5px;
+  background: var(--hc-surface);
+  color: var(--hc-text-3);
+  font-size: 10px;
+  line-height: 1;
+  pointer-events: none;
+}
+.hc-top-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.hc-view-toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--hc-border);
+  border-radius: 8px;
+  background: var(--hc-surface-2);
+}
+.hc-view-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hc-text-3);
+  transition: background-color .15s ease-out, color .15s ease-out, box-shadow .15s ease-out;
+}
+.hc-view-btn:hover { color: var(--hc-text); }
+.hc-view-btn.is-active {
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .18);
+}
+/* The header avatar is a menu button now (HeaderProfileMenu): the real Telegram
+   photo, or the initials of the real display name, once loaded — the brand
+   letter "H" is only the loading state, never invented initials. */
+.hc-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--hc-border-strong);
+  border-radius: 50%;
+  background: var(--hc-ink);
+  color: var(--hc-on-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  user-select: none;
+}
+.hc-profile-menu { position: relative; flex: none; }
+.hc-profile-btn { cursor: pointer; padding: 0; overflow: hidden; }
+.hc-profile-btn img { width: 100%; height: 100%; object-fit: cover; }
+.hc-profile-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: 240px;
+  padding: 6px;
+  border: 1px solid var(--hc-border);
+  border-radius: 10px;
+  background: var(--hc-surface);
+  box-shadow: var(--hc-shadow);
+}
+.hc-profile-head { display: flex; align-items: center; gap: 10px; padding: 8px 8px 10px; border-bottom: 1px solid var(--hc-border); margin-bottom: 4px; }
+.hc-profile-head-avatar { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--hc-ink); color: var(--hc-on-ink); font-size: 13px; font-weight: 700; overflow: hidden; }
+.hc-profile-head-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hc-profile-name { margin: 0; color: var(--hc-text); font-size: 13px; font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hc-profile-sub { margin: 1px 0 0; color: var(--hc-text-3); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hc-profile-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 7px; background: transparent; color: var(--hc-text); font-size: 13px; text-align: left; cursor: pointer; }
+.hc-profile-item:hover { background: var(--hc-surface-2); }
+.hc-profile-item svg { color: var(--hc-text-3); }
+.hc-content { flex: 1; min-height: 0; padding: 28px 32px 48px; }
+.hc-page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.hc-page-title { margin: 0; color: var(--hc-text); font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.hc-page-meta { margin: 5px 0 0; color: var(--hc-text-3); font-family: 'IBM Plex Mono', ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
+/* The header toolbar reads as one row: the ghost actions match the Upload CTA. */
+.hc-page-head .btn-sm-ghost { height: 36px; }
+.hc-inline-panel {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--hc-border);
+  border-radius: 8px;
+  background: var(--hc-surface-2);
 }
 
-@media (min-width: 769px) {
-  .install-banner {
-    left: auto;
-    right: 24px;
-    bottom: 24px;
-    width: 360px;
+/* ── File list ────────────────────────────────────────────────────────────── */
+.hc-files {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border: 1px solid var(--hc-border);
+  border-radius: 8px;
+  /* Tonal layering (Drive M3E): the list is ONE container slightly darker
+     than the white page, not a hairline box on the same surface. Rows sit
+     transparent on it; hover lifts a row to white, selection tints it pine. */
+  background: var(--hc-surface-2);
+}
+/* The row and the column header share ONE grid so the columns line up exactly.
+   Name takes the flexible column; Size and Modified are fixed; Actions hugs the
+   right edge. Modified is 200px: 132px truncated every date, and 168px still
+   truncated the longest ones ("Sep 15, 2026, 03:21 …", "Nov 24, 2026, 10:12 …"
+   lost their AM/PM in the live check) because the dates render in Plex Mono at
+   12px — 22 characters need ~166px before any cell breathing room. 200px fits
+   the longest "Mon DD, YYYY, HH:MM AM" string with headroom in any rendering
+   environment. The header is a real <li> inside the same <ul>,
+   so its borders and radius come for free and can never drift from the rows. */
+:is(.hc-file-row, .hc-list-head) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px 200px 84px auto;
+  align-items: center;
+}
+.hc-file-row {
+  min-height: 56px;
+  border-bottom: 1px solid var(--hc-border);
+  transition: background-color .15s ease-out, opacity .28s ease-out, transform .28s ease-out;
+}
+/* Density (research Top 10 #5): Compact rows are 44px; Comfortable is the
+   56px default. Touch stays 56px — a 44px row is a missed tap on a phone. */
+.hc-app[data-density="compact"] .hc-file-row { min-height: 44px; }
+.hc-app[data-density="compact"] .hc-file-row > button { padding-top: 4px; padding-bottom: 4px; }
+/* Batch 4I: the 40px tile is what kept compact rows at 48px — the tile plus the
+   4px+4px button padding is taller than the 44px min-height, so the min-height
+   never governed. The tile (and the header spacer that aligns "Name" over the
+   first file name, and the skeleton tile) shrink with the row, so a compact row
+   really is 44px, matching densityRowHeight in filesView. */
+.hc-app[data-density="compact"] .hc-file-tile { width: 32px; height: 32px; }
+.hc-app[data-density="compact"] .hc-file-tile svg { width: 15px; height: 15px; }
+.hc-app[data-density="compact"] .hc-col-name-spacer { width: 32px; height: 32px; }
+.hc-app[data-density="compact"] .hc-skeleton-tile { width: 32px; height: 32px; }
+@media (pointer: coarse) {
+  .hc-app[data-density="compact"] .hc-file-row { min-height: 56px; }
+  .hc-app[data-density="compact"] .hc-file-row > button { padding-top: 8px; padding-bottom: 8px; }
+  .hc-app[data-density="compact"] .hc-file-tile { width: 40px; height: 40px; }
+  .hc-app[data-density="compact"] .hc-file-tile svg { width: 19px; height: 19px; }
+  .hc-app[data-density="compact"] .hc-col-name-spacer { width: 40px; height: 40px; }
+}
+.hc-file-row:last-child { border-bottom: 0; }
+.hc-file-row:hover { background: var(--hc-surface); }
+.hc-file-row.is-selected { background: var(--hc-accent-soft); }
+.hc-file-row.is-drop { background: var(--hc-accent-soft); box-shadow: inset 0 0 0 2px hsl(var(--primary)); }
+/* 🔴 THE ROW BUTTON MUST BE A FLEX BOX. It shipped as an inline-level button with no
+   display, so the tile and the name stacked vertically and every file name wrapped
+   *below* its tile — the exact defect that made the first screenshot look broken. */
+.hc-file-row > button {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+  padding: 8px 12px;
+}
+.hc-row-name { min-width: 0; flex: 1 1 auto; }
+.hc-file-name {
+  display: block;
+  overflow: hidden;
+  color: var(--hc-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hc-file-name.is-folder { font-weight: 600; }
+/* Phone-only second line: the Size / Modified / Kind columns collapse, so the row
+   keeps one honest metadata line instead of losing the facts entirely. */
+.hc-row-meta {
+  display: none;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--hc-text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Column header. aria-hidden in the markup: the row text is the real content. */
+.hc-list-head {
+  min-height: 36px;
+  padding: 0;
+  border-bottom: 1px solid var(--hc-border);
+  background: var(--hc-surface-2);
+  color: var(--hc-text-3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: none;
+}
+.hc-col-name { display: flex; align-items: center; gap: 12px; padding: 0 12px; }
+/* An empty slot the width of a tile, so the first letter of "Name" sits directly
+   above the first letter of the first file name — alignment that survives a tile
+   size change instead of being a hard-coded pixel offset. */
+.hc-col-name-spacer { flex: none; width: 40px; height: 40px; }
+.hc-col-size, .hc-col-date, .hc-col-kind { padding: 0 8px; }
+.hc-col-actions { padding-right: 10px; text-align: right; }
+.hc-row-size, .hc-row-date, .hc-row-kind {
+  padding: 0 8px;
+  overflow: hidden;
+  color: var(--hc-text-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Sizes and dates are instrument readings, not body copy — mono, like the
+   page meta and the details values. Kind stays in the body face: it is a
+   word, not a number. */
+.hc-row-size, .hc-row-date { font-family: 'IBM Plex Mono', ui-monospace, "Cascadia Code", Consolas, monospace; }
+.hc-row-date, .hc-row-kind { color: var(--hc-text-3); }
+/* A sort control reads as a column label until hovered; the active column keeps a
+   caret so the ordering on screen is always explainable. Batch 4I: hover must NOT
+   paint a contrasting pill — the header row is var(--hc-surface-2) and a
+   var(--hc-surface) (white) rounded button on it read as a pill floating over
+   the header. Hover is a colour change only, like every other header label. */
+.hc-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  transition: background-color .15s ease-out, color .15s ease-out;
+}
+.hc-sort span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hc-sort:hover { background: transparent; color: var(--hc-text); }
+.hc-sort.is-active { color: var(--hc-accent); }
+.hc-sort svg { flex: none; }
+.hc-col-name .hc-sort { padding-left: 4px; }
+/* Row actions are ALWAYS visible. They used to fade in on hover (opacity: 0 on
+   desktop), which read as "not there" — a folder row's controls only appeared
+   after the pointer found them. Hidden affordances are claims, so they stay. */
+.hc-file-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  padding-right: 10px;
+}
+/* ── File ⋯ menu (feedback round 3, item 8) ─────────────────────────────── */
+/* One trigger per row/tile; the panel is portalled to <body> and positioned
+   fixed, so the list's `overflow: hidden` can never clip it. The trigger is
+   always visible — the old hover-hidden defect must not come back wearing a
+   menu — quiet at rest, one surface on hover, like the old row buttons. */
+.hc-file-menu { position: relative; flex: none; }
+.hc-file-menu-trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hc-text-3);
+  cursor: pointer;
+  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;
+}
+.hc-file-menu-trigger:hover,
+.hc-file-menu-trigger[aria-expanded="true"] {
+  border-color: var(--hc-border);
+  background: var(--hc-surface-2);
+  color: var(--hc-text);
+}
+.hc-file-menu-trigger:focus-visible { outline: 2px solid var(--hc-accent); outline-offset: 1px; }
+.hc-file-menu-panel {
+  position: fixed;
+  z-index: 90;
+  /* Batch 4I: 320px — 232px truncated long file names to "Open image_2026-10-25_0…". */
+  width: min(320px, calc(100vw - 16px));
+  max-height: min(70vh, 420px);
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--hc-border-strong);
+  border-radius: 10px;
+  background: var(--hc-surface);
+  box-shadow: var(--hc-shadow-modal);
+}
+.hc-file-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hc-text);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.hc-file-menu-item:hover,
+.hc-file-menu-item:focus-visible { background: var(--hc-accent-soft); }
+.hc-file-menu-item:focus-visible { outline: none; }
+.hc-file-menu-item.is-danger { color: var(--hc-danger); }
+.hc-file-menu-item.is-danger:hover,
+.hc-file-menu-item.is-danger:focus-visible { background: var(--hc-danger-soft); }
+.hc-file-menu-icon { display: inline-grid; place-items: center; flex: none; color: var(--hc-text-3); }
+.hc-file-menu-item.is-danger .hc-file-menu-icon { color: var(--hc-danger); }
+.hc-file-menu-icon svg { width: 15px; height: 15px; }
+/* Batch 4I: a long file name wraps to a second line (word boundaries only) instead
+   of truncating to "Open image_2026-10-25_0…" on one line. The panel re-measures
+   its height on open, so a taller wrapped item still positions correctly. */
+.hc-file-menu-label { display: -webkit-box; overflow: hidden; flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; text-overflow: ellipsis; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.hc-file-menu-check { flex: none; color: var(--hc-accent); }
+.hc-file-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.hc-file-tile svg { width: 19px; height: 19px; }
+.tile-image { background: var(--hc-tile-image-bg); color: var(--hc-tile-image-fg); }
+.tile-video { background: var(--hc-tile-video-bg); color: var(--hc-tile-video-fg); }
+.tile-audio { background: var(--hc-tile-audio-bg); color: var(--hc-tile-audio-fg); }
+.tile-pdf { background: var(--hc-tile-pdf-bg); color: var(--hc-tile-pdf-fg); }
+.tile-doc { background: var(--hc-tile-doc-bg); color: var(--hc-tile-doc-fg); }
+.tile-folder { background: var(--hc-tile-folder-bg); color: var(--hc-tile-folder-fg); }
+.tile-archive { background: var(--hc-tile-archive-bg); color: var(--hc-tile-archive-fg); }
+.tile-design { background: var(--hc-tile-design-bg); color: var(--hc-tile-design-fg); }
+.hc-thumb-emoji {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.hc-selection-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  height: 40px;
+  margin: 12px 0 0;
+  padding: 0 10px;
+  border: 1px solid var(--hc-accent-border);
+  border-radius: 8px;
+  background: var(--hc-accent-soft);
+}
+.hc-selection-bar p { margin: 0; color: var(--hc-accent); font-size: 12px; font-weight: 650; }
+.hc-preview {
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid var(--hc-border);
+  border-radius: 8px;
+  background: var(--hc-surface);
+}
+.hc-preview > div:first-child { padding: 10px 12px; border-bottom: 1px solid var(--hc-border); }
+.hc-trash-row { padding: 8px 12px; }
+.hc-empty { padding: 56px 0; text-align: center; }
+.hc-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto;
+  border: 1px solid var(--hc-border-strong);
+  border-radius: 20px;
+  background: var(--hc-surface-2);
+  color: var(--hc-text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .06);
+}
+.hc-empty-icon svg { width: 28px; height: 28px; }
+.hc-empty-title { margin: 20px 0 0; color: var(--hc-text); font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-size: 18px; font-weight: 600; }
+.hc-empty-detail { max-width: 420px; margin: 6px auto 0; color: var(--hc-text-2); font-size: 12px; line-height: 1.55; }
+/* When the onboarding card is visible above it, the empty state drops its
+   duplicate primary button (FilesPage) and compacts, so Home does not read
+   as two stacked calls to upload with a dead gap between them. */
+.hc-empty.is-compact { padding-top: 8px; }
+/* First-run onboarding (29 Nov 2026) — one in-flow card at the top of Home:
+   a welcome block while the account is still empty, then the Get-started
+   checklist. Ink & Pine: warm paper surface, pine accent only for the done
+   check, the progress count and the completion line. No icon tiles, no
+   pastel, no purple. */
+.hc-onboarding { position: relative; margin: 4px 0 16px; padding: 18px 20px; border: 1px solid var(--hc-border); border-radius: 12px; background: var(--hc-surface); }
+.hc-onboarding-dismiss { position: absolute; top: 10px; right: 10px; }
+.hc-onboarding-title { margin: 0; padding-right: 28px; color: var(--hc-text); font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.hc-onboarding-lede { max-width: 560px; margin: 6px 0 0; color: var(--hc-text-2); font-size: 13px; line-height: 1.55; }
+.hc-onboarding-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.hc-onboarding-actions .btn-primary { display: inline-flex; align-items: center; gap: 6px; }
+.hc-onboarding-checklist-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.hc-onboarding-welcome + .hc-onboarding-checklist { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hc-border); }
+.hc-onboarding-checklist-title { margin: 0; color: var(--hc-text); font-size: 13px; font-weight: 650; letter-spacing: -0.01em; }
+.hc-onboarding-progress { color: var(--hc-accent); font-family: 'IBM Plex Mono', ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 11px; font-variant-numeric: tabular-nums; }
+.hc-onboarding-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.hc-onboarding-item { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 4px; }
+.hc-onboarding-check { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border: 1px solid var(--hc-border-strong); border-radius: 999px; color: transparent; }
+.hc-onboarding-check svg { width: 13px; height: 13px; }
+.hc-onboarding-item.is-done .hc-onboarding-check { border-color: var(--hc-accent); background: var(--hc-accent); color: var(--hc-on-ink); }
+.hc-onboarding-item-glyph { display: grid; place-items: center; flex: none; color: var(--hc-text-3); }
+.hc-onboarding-item-glyph svg { width: 14px; height: 14px; }
+.hc-onboarding-item-text { display: flex; flex-direction: column; min-width: 0; flex: 1; gap: 1px; }
+.hc-onboarding-item-title { color: var(--hc-text); font-size: 13px; font-weight: 600; }
+.hc-onboarding-item-hint { color: var(--hc-text-2); font-size: 11.5px; line-height: 1.45; }
+.hc-onboarding-item.is-done .hc-onboarding-item-title { color: var(--hc-text-2); }
+.hc-onboarding-done { flex: none; color: var(--hc-accent); font-size: 11.5px; font-weight: 600; }
+.hc-onboarding-item-action { flex: none; }
+.hc-onboarding-tip { margin: 12px 0 0; color: var(--hc-text-3); font-size: 11.5px; line-height: 1.5; }
+.hc-onboarding-complete { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--hc-accent-border); border-radius: 8px; background: var(--hc-accent-soft); color: var(--hc-text); font-size: 12.5px; font-weight: 600; }
+/* Exact-dimension skeletons, no shimmer loop: loading must not animate more than
+   the product does. aria-busy + role=status carry the state to assistive tech. */
+.hc-skeleton-list {
+  margin: 8px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--hc-border);
+  border-radius: 8px;
+  background: var(--hc-surface);
+}
+.hc-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--hc-border);
+}
+.hc-skeleton-row:last-child { border-bottom: 0; }
+.hc-skeleton-tile { flex: none; width: 40px; height: 40px; border-radius: 8px; background: var(--hc-surface-2); }
+.hc-skeleton-lines { display: flex; flex: 1 1 auto; flex-direction: column; gap: 7px; min-width: 0; }
+.hc-skeleton-line { height: 10px; border-radius: 4px; background: var(--hc-surface-2); }
+.hc-skeleton-line.is-long { width: min(420px, 58%); }
+.hc-skeleton-line.is-short { width: min(240px, 32%); }
+.hc-help { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 12px 0 0; color: var(--hc-text-3); font-size: 11px; }
+/* Batch 4I: the hints ran together as one unbroken string. Each hint is now its
+   own item that never breaks mid-hint, with a spaced separator between items. */
+.hc-help-item { white-space: nowrap; }
+.hc-help-sep { color: var(--hc-text-3); }
+.hc-build { margin: 24px 0 0; color: var(--hc-text-3); font-family: 'IBM Plex Mono', ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 11px; font-variant-numeric: tabular-nums; }
+/* The Trash delete-forever explainer: real copy, not a build stamp — it keeps
+   the quiet footer styling under its own name. */
+.hc-trash-note { margin: 24px 0 0; color: var(--hc-text-3); font-size: 11px; }
+
+/* ── Grid view ────────────────────────────────────────────────────────────── */
+/* The same rows, re-composed as cards. Nothing is duplicated in the DOM and the
+   ordering/selection state is identical, so switching views cannot change what the
+   list means — only how it is read. */
+.hc-app[data-view="grid"] .hc-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(216px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+/* Batch 4I: the grid's last row stopped flush at the viewport bottom, half
+   hidden behind the fixed upload tray / toasts on desktop and behind the
+   50px FAB (bottom 72px) on a narrow viewport, where the old 84px mobile
+   padding did not clear it. Extra bottom room lets the last row scroll fully
+   into view instead of ending underneath fixed chrome. */
+.hc-app[data-view="grid"] .hc-content { padding-bottom: 96px; }
+.hc-app[data-view="grid"] .hc-list-head { display: none; }
+.hc-app[data-view="grid"] .hc-file-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "name name"
+    "kind size"
+    "actions actions";
+  align-content: start;
+  align-items: end;
+  gap: 10px 6px;
+  min-height: 148px;
+  padding: 14px;
+  border: 1px solid var(--hc-border);
+  border-radius: 12px;
+  background: var(--hc-surface);
+  transition: background-color .15s ease-out, border-color .15s ease-out, box-shadow .15s ease-out;
+}
+.hc-app[data-view="grid"] .hc-file-row:hover {
+  border-color: var(--hc-border-strong);
+  background: var(--hc-surface-2);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .08);
+}
+.hc-app[data-view="grid"] .hc-file-row.is-selected {
+  border-color: var(--hc-accent-border);
+  background: var(--hc-accent-soft);
+  box-shadow: inset 0 0 0 1px hsl(var(--primary) / .35);
+}
+.hc-app[data-view="grid"] .hc-file-row > button {
+  grid-area: name;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+}
+.hc-app[data-view="grid"] .hc-file-tile { width: 42px; height: 42px; border-radius: 10px; }
+.hc-app[data-view="grid"] .hc-file-tile svg { width: 21px; height: 21px; }
+.hc-app[data-view="grid"] .hc-row-name { width: 100%; }
+.hc-app[data-view="grid"] .hc-file-name {
+  display: -webkit-box;
+  overflow: hidden;
+  /* Batch 4I: break-word, not anywhere — a long name breaks between words and
+     only splits a single word when that word alone overflows the line. */
+  overflow-wrap: break-word;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.hc-app[data-view="grid"] .hc-row-kind { display: block; grid-area: kind; align-self: end; padding: 0; font-size: 10.5px; }
+.hc-app[data-view="grid"] .hc-row-size { display: block; grid-area: size; justify-self: end; align-self: end; padding: 0; color: var(--hc-text-3); font-size: 10.5px; }
+.hc-app[data-view="grid"] .hc-row-date { display: none; }
+.hc-app[data-view="grid"] .hc-file-actions {
+  grid-area: actions;
+  /* One ⋯ trigger, right-aligned: there is no button row left to wrap. */
+  justify-content: flex-end;
+  padding: 0;
+}
+
+/* ── Confirmations ────────────────────────────────────────────────────────── */
+/* Bottom-left, clear of the upload tray in the opposite corner. The undo bar keeps
+   owning reversible work; these are the messages that have already happened. */
+.hc-toasts {
+  position: fixed;
+  left: calc(244px + 20px);
+  bottom: 24px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.hc-toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  overflow: hidden;
+  padding: 11px 12px 12px;
+  border: 1px solid var(--hc-border-strong);
+  border-radius: 10px;
+  background: var(--hc-surface);
+  box-shadow: var(--hc-shadow-modal);
+  color: var(--hc-text);
+  pointer-events: auto;
+  animation: hc-toast-in .20s ease-out both;
+}
+.hc-toast p { flex: 1 1 auto; margin: 0; font-size: 12px; line-height: 1.45; }
+.hc-toast-icon { flex: none; width: 15px; height: 15px; margin-top: 1px; }
+.hc-toast-success { border-left: 2px solid var(--hc-success); }
+.hc-toast-success .hc-toast-icon { color: var(--hc-success); }
+.hc-toast-error { border-left: 2px solid var(--hc-danger); }
+.hc-toast-error .hc-toast-icon { color: var(--hc-danger); }
+.hc-toast-info { border-left: 2px solid hsl(var(--primary)); }
+.hc-toast-info .hc-toast-icon { color: hsl(var(--primary)); }
+.hc-toast-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: -2px -3px 0 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--hc-text-3);
+  transition: background-color .15s ease-out, color .15s ease-out;
+}
+.hc-toast-close:hover { background: var(--hc-surface-2); color: var(--hc-text); }
+@keyframes hc-toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hc-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hc-dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+.modal-backdrop { animation: hc-backdrop-in .16s ease-out both; }
+.modal-backdrop > .card-premium,
+.modal-backdrop > .hc-dialog { animation: hc-dialog-in .25s ease-out both; }
+.hc-dialog-title { margin: 0; color: var(--hc-text); font-size: 15px; font-weight: 640; letter-spacing: -.01em; }
+.hc-dialog-body { margin: 8px 0 0; color: var(--hc-text-2); font-size: 12px; line-height: 1.6; }
+.hc-dialog-note { margin: 8px 0 0; color: var(--hc-text-3); font-size: 11px; }
+.hc-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+/*
+ * Batch 4H — the vanish. A row being trashed or deleted forever fades and
+ * shrinks out over ~300 ms the moment the user confirms, instead of sitting
+ * unchanged until the undo window elapses. The class carries its own
+ * transition, so the animation runs even on rows whose base rule does not
+ * list opacity/transform. Reduced motion: it disappears at once.
+ */
+.hc-vanishing {
+  opacity: 0;
+  transform: scale(.97) translateY(-2px);
+  transition: opacity .28s ease-out, transform .28s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hc-vanishing { transition: none; }
+}
+
+/* ── Upload tray, modal ───────────────────────────────────────────────────── */
+.hc-tray {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  border: 1px solid var(--hc-border-strong);
+  border-radius: 12px;
+  background: var(--hc-surface);
+  box-shadow: var(--hc-shadow-modal);
+}
+.hc-tray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--hc-border);
+}
+.hc-tray-head > p { min-width: 0; flex: 1 1 auto; margin: 0; }
+/* Minimized: the head row stays (summary + controls) and the file rows hide, so
+   an upload tray that a large batch has filled stops owning the corner of the
+   screen while the transfer still reports. */
+.hc-tray.is-minimized ul { display: none; }
+.hc-tray ul { margin: 0; padding: 0; list-style: none; }
+.hc-tray li { padding: 11px 14px; border-bottom: 1px solid var(--hc-border); }
+.hc-progress-track { height: 4px; overflow: hidden; border-radius: 3px; background: var(--hc-surface-2); }
+.hc-progress-fill { height: 100%; border-radius: 3px; background: hsl(var(--primary)); }
+.hc-progress-fill.hc-progress-stalled { background: var(--hc-warning); }
+.hc-drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: hsl(var(--background) / .78);
+}
+.hc-drop-frame {
+  position: absolute;
+  inset: 16px;
+  border: 2px dashed hsl(var(--primary));
+  border-radius: 12px;
+  background: var(--hc-accent-soft);
+}
+.hc-drop-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 32px;
+  border: 1px solid var(--hc-border-strong);
+  border-radius: 12px;
+  background: var(--hc-surface);
+  box-shadow: var(--hc-shadow-modal);
+  text-align: center;
+}
+.hc-drop-title { margin: 0; color: var(--hc-text); font-size: 13px; font-weight: 620; }
+.hc-drop-detail { margin: 0; color: var(--hc-text-3); font-size: 11px; }
+.hc-dialog {
+  width: min(420px, 100%);
+  padding: 20px;
+  border: 1px solid var(--hc-border-strong);
+  border-radius: 16px;
+  background: var(--hc-surface);
+  box-shadow: var(--hc-shadow-modal);
+}
+.hc-dialog-icon { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 14px; border-radius: 9px; background: var(--hc-danger-soft); color: var(--hc-danger); }
+.hc-btn-danger { background: hsl(var(--destructive)); color: hsl(var(--destructive-foreground)); }
+.hc-btn-danger:hover { background: hsl(var(--destructive)); filter: brightness(1.08); }
+
+/* MediaPlayer overlay (the component keeps its own <video>/<audio> surface) */
+.hc-video-shell { position: relative; overflow: hidden; border: 1px solid var(--hc-border); border-radius: 8px; background: var(--hc-surface); outline: none; }
+.hc-video-shell:focus-visible { box-shadow: 0 0 0 2px hsl(var(--primary)); }
+.hc-video-media { display: block; width: 100%; background: #000; }
+/* Track D item 5 — the audio disc. A vinyl record, not a bare <audio>:
+   an ink disc with groove rings, a pine label carrying the file's monogram
+   (crafted placeholder — no <img> to break), spinning ~8s per revolution
+   while playing (Spotify's vinyl view is ~6–8s). The spin is pure CSS and
+   is switched off under prefers-reduced-motion. */
+.hc-audio-head { display: flex; align-items: center; gap: 16px; padding: 18px 16px 4px; }
+.hc-audio-disc {
+  position: relative;
+  flex: none;
+  width: 120px;
+  height: 120px;
+  border: 1px solid var(--hc-border-strong);
+  border-radius: 50%;
+  background-color: var(--hc-ink);
+  background-image: repeating-radial-gradient(circle at center, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 5px);
+  box-shadow: var(--hc-shadow);
+  cursor: pointer;
+}
+.hc-audio-disc:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
+.hc-audio-disc--spinning { animation: hc-disc-spin 8s linear infinite; }
+@keyframes hc-disc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .hc-audio-disc--spinning { animation: none; }
+}
+.hc-audio-disc-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin: auto;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--hc-accent-strong);
+  color: #fff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+.hc-audio-disc-play {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--hc-border-strong);
+  border-radius: 50%;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  box-shadow: var(--hc-shadow);
+}
+.hc-audio-info { min-width: 0; }
+.hc-audio-title {
+  margin: 0;
+  overflow: hidden;
+  color: var(--hc-text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hc-audio-status { margin: 2px 0 0; color: var(--hc-text-3); font-size: 11px; }
+.hc-audio-eq { display: flex; align-items: flex-end; gap: 4px; height: 18px; margin-top: 8px; }
+.hc-video-center-play {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: auto;
+  border: 1px solid var(--hc-border-strong);
+  border-radius: 50%;
+  background: var(--hc-surface-2);
+  color: var(--hc-text);
+  box-shadow: var(--hc-shadow-modal);
+}
+.hc-video-center-play svg { width: 22px; height: 22px; margin-left: 2px; }
+.hc-video-center-play:hover { background: var(--hc-surface-2); }
+.hc-video-spinner { color: hsl(var(--primary)); }
+/* Shown from mount until metadata arrives, so an opening long file never looks
+   like a dead black rectangle: the pill names exactly what is happening. */
+.hc-video-loading {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 2;
+  margin: 0;
+  padding: 6px 11px;
+  transform: translateX(-50%);
+  border: 1px solid var(--hc-border-strong);
+  border-radius: 8px;
+  background: var(--hc-surface);
+  color: var(--hc-text-2);
+  font-size: 11px;
+  white-space: nowrap;
+  box-shadow: var(--hc-shadow);
+}
+.hc-video-controls {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 12px;
+  border-top: 1px solid var(--hc-border);
+  background: var(--hc-surface);
+}
+/* Windows round 2 item 1 — audio is a compact card, not a video surface.
+   The controls overlay the shell's bottom by design for video, but for audio
+   the shell's only in-flow content is the 142px audio head, so the overlay
+   painted over the bottom ~57% of the 120px vinyl disc. The audio shell is
+   therefore a flex column and its controls sit in-flow below the head, so
+   the shell sizes to head + controls and the disc is fully visible. */
+.hc-video-shell--audio { display: flex; flex-direction: column; }
+.hc-video-shell--audio .hc-video-controls { position: static; flex: none; }
+.hc-video-seek { position: relative; display: flex; height: 14px; align-items: center; cursor: pointer; }
+.hc-video-seek::before { content: ''; position: absolute; inset-block: 5px; inset-inline: 0; border-radius: 3px; background: var(--hc-surface-2); }
+.hc-video-seek-buffered,
+.hc-video-seek-played { position: absolute; z-index: 1; top: 5px; left: 0; height: 4px; border-radius: 3px; }
+.hc-video-seek-buffered { background: var(--hc-border-strong); }
+.hc-video-seek-played { background: hsl(var(--primary)); }
+.hc-video-seek-knob {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity .15s ease-out;
+}
+.hc-video-seek:hover .hc-video-seek-knob,
+.hc-video-seek:focus-visible .hc-video-seek-knob { opacity: 1; }
+.hc-video-btn,
+.hc-video-btn-small {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hc-text-2);
+  transition: background-color .15s ease-out, color .15s ease-out;
+  outline: none;
+}
+.hc-video-btn { width: 30px; }
+.hc-video-btn svg { width: 16px; height: 16px; }
+.hc-video-btn-small { min-width: 42px; padding: 0 8px; font-size: 11px; font-weight: 550; }
+.hc-video-btn:hover,
+.hc-video-btn-small:hover { background: var(--hc-surface-2); color: var(--hc-text); }
+.hc-video-btn:focus-visible,
+.hc-video-btn-small:focus-visible,
+.hc-video-volume:focus-visible { box-shadow: 0 0 0 2px hsl(var(--primary)); }
+.hc-video-time { margin-left: 4px; color: var(--hc-text-2); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hc-video-volume { width: 64px; height: 4px; accent-color: hsl(var(--primary)); cursor: pointer; }
+
+/* ── Sign-in and share ────────────────────────────────────────────────────── */
+.hc-auth-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  overflow: hidden;
+  background: var(--background);
+}
+.hc-auth-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  width: min(1000px, 100%);
+  min-height: 600px;
+  overflow: hidden;
+  border: 1px solid var(--hc-border);
+  border-radius: 12px;
+  background: var(--hc-surface);
+  box-shadow: var(--hc-shadow);
+}
+.hc-auth-brand {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 30px;
+  border-right: 1px solid var(--hc-border);
+  background: var(--hc-surface);
+}
+.hc-auth-promise { max-width: 330px; margin: 70px 0 0; color: var(--hc-text); font-size: 22px; font-weight: 620; line-height: 1.35; letter-spacing: -.02em; }
+.hc-accent-text { color: var(--hc-accent); }
+.hc-auth-brand-intro { max-width: 330px; margin: 14px 0 0; color: var(--hc-text-2); font-size: 12px; line-height: 1.55; }
+.hc-benefits { display: flex; flex-direction: column; gap: 18px; margin-top: auto; }
+.hc-benefit { display: flex; align-items: flex-start; gap: 12px; }
+.hc-benefit-icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 1px solid var(--hc-border); border-radius: 9px; background: var(--hc-surface-2); color: var(--hc-accent); }
+.hc-benefit-icon svg { width: 16px; height: 16px; }
+.hc-benefit b { display: block; color: var(--hc-text); font-size: 12px; font-weight: 600; }
+.hc-benefit span { display: block; margin-top: 2px; color: var(--hc-text-3); font-size: 11px; line-height: 1.45; }
+.hc-auth-pane { display: flex; flex-direction: column; min-width: 0; padding: 28px 34px; }
+.hc-auth-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--hc-text-3); font-size: 11px; }
+.hc-auth-top svg { width: 13px; height: 13px; }
+.hc-auth-tabs { display: flex; gap: 4px; margin-top: 28px; padding: 3px; border: 1px solid var(--hc-border); border-radius: 9px; background: var(--hc-surface-2); }
+.hc-auth-tab { flex: 1; height: 32px; border: 0; border-radius: 6px; background: transparent; color: var(--hc-text-2); font-size: 12px; font-weight: 550; transition: background-color .15s ease-out, color .15s ease-out; }
+.hc-auth-tab:hover { color: var(--hc-text); }
+.hc-auth-tab.is-active { background: var(--hc-surface); color: var(--hc-text); box-shadow: 0 0 0 1px var(--hc-border); }
+.hc-auth-body { flex: 1; min-height: 0; padding-top: 26px; }
+.hc-auth-foot { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--hc-border); color: var(--hc-text-3); font-size: 11px; line-height: 1.55; }
+
+/* Android follow-up: in the installed app the sign-in IS the first screen,
+   not a page inside a website — the marketing brand panel is dropped and
+   the card goes full-bleed, edge to edge, clearing the gesture bar at the
+   bottom. The web keeps the split card. */
+.hc-auth-stage[data-app-shell] { padding: 0; }
+.hc-auth-stage[data-app-shell] .hc-auth-card { width: 100%; min-height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+.hc-auth-stage[data-app-shell] .hc-auth-brand { display: none; }
+.hc-auth-stage[data-app-shell] .hc-auth-pane { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+.hc-auth-stage[data-app-shell] .btn-primary { min-height: 44px; }
+.hc-auth-stage[data-app-shell] .hc-field .input-premium { min-height: 44px; }
+.hc-qr-wrap { display: grid; place-items: center; width: fit-content; margin: 0 auto; padding: 12px; border: 1px solid var(--hc-border); border-radius: 12px; background: #fff; }
+.hc-steps { display: flex; flex-direction: column; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.hc-step { display: flex; align-items: flex-start; gap: 10px; color: var(--hc-text-2); font-size: 11.5px; line-height: 1.45; }
+.hc-step-num { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border: 1px solid var(--hc-border-strong); border-radius: 50%; color: var(--hc-text-2); font-size: 10px; font-variant-numeric: tabular-nums; }
+.hc-step:last-child { color: var(--hc-text); }
+.hc-step:last-child .hc-step-num { border-color: hsl(var(--primary)); background: var(--hc-accent-soft); color: var(--hc-accent); }
+.hc-share-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; overflow: hidden; background: var(--background); }
+.hc-share-card {
+  position: relative;
+  z-index: 1;
+  width: min(520px, 100%);
+  padding: 26px;
+  border: 1px solid var(--hc-border);
+  border-radius: 12px;
+  background: var(--hc-surface);
+  box-shadow: var(--hc-shadow);
+}
+.hc-share-logo { display: flex; align-items: center; justify-content: center; gap: 9px; }
+.hc-share-label { margin: 22px 0 16px; color: var(--hc-text-3); font-size: 11px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; text-align: center; }
+.hc-share-file { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--hc-border); border-radius: 10px; background: var(--hc-surface-2); }
+.hc-share-file .hc-file-tile { width: 52px; height: 52px; border-radius: 10px; }
+.hc-share-file .hc-file-tile svg { width: 24px; height: 24px; }
+.hc-share-facts { min-width: 0; }
+.hc-share-file-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.hc-share-file-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: 0.15rem;
+  font-size: 0.6875rem;
+  color: hsl(var(--muted-foreground));
+}
+.hc-meta-dot { width: 0.25rem; height: 0.25rem; border-radius: 999px; background: hsl(var(--border)); }
+.hc-meta-item { display: inline-flex; align-items: center; gap: 0.25rem; }
+.hc-share-actions .btn-primary { padding: 0.625rem 1rem !important; font-size: 0.75rem !important; }
+.hc-share-actions .btn-sm-ghost { border-color: color-mix(in hsl, hsl(var(--destructive)) 40%, transparent) !important; color: hsl(var(--destructive)) !important; }
+.hc-share-actions .btn-sm-ghost:hover { background: color-mix(in hsl, hsl(var(--destructive)) 10%, transparent) !important; }
+.hc-share-footer { margin: 14px 0 0; color: var(--hc-text-3); font-size: 11px; line-height: 1.55; text-align: center; }
+.hc-share-footer { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--hc-border); }
+
+/* ── Mobile navigation ────────────────────────────────────────────────────── */
+.hc-bottom-nav,
+.hc-fab { display: none; }
+
+@media (max-width: 1100px) and (min-width: 821px) {
+  .hc-app { grid-template-columns: 68px minmax(0, 1fr); }
+  .hc-sidebar { align-items: center; padding: 16px 8px; }
+  .hc-sidebar-brand { padding: 2px 0 18px; }
+  .hc-sidebar .hc-wordmark,
+  .hc-sidebar .hc-nav-btn span,
+  .hc-sidebar .hc-nav-badge,
+  .hc-sidebar .hc-storage,
+  .hc-sidebar .hc-device-note { display: none; }
+  .hc-nav-btn { justify-content: center; width: 42px; padding: 0; }
+  .hc-topbar { padding: 0 16px; gap: 10px; }
+  .hc-content { padding: 20px; }
+  .hc-toasts { left: calc(68px + 16px); }
+}
+
+@media (max-width: 820px) {
+  .hc-app { display: block; }
+  .hc-sidebar { display: none; }
+  .hc-topbar { height: 56px; gap: 8px; padding: 0 12px; }
+  .hc-search { flex: 1 1 auto; max-width: none; min-width: 0; }
+  .hc-content { padding: 14px 12px calc(84px + env(safe-area-inset-bottom)); }
+  /* Batch 4I: in grid view the FAB (bottom 72px, 50px tall) covers the last
+     row's bottom-right card at the old 84px padding — 140px clears it. */
+  .hc-app[data-view="grid"] .hc-content { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
+  .hc-page-head { margin-bottom: 12px; }
+  .hc-page-head > .hc-top-actions { flex: 1 1 100%; max-width: 100%; flex-wrap: wrap; }
+  /* The FAB owns upload on phones; the header CTA would be a second ink button. */
+  .hc-page-head .hc-upload-btn { display: none; }
+  .hc-tray { right: 12px; bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .hc-toasts { left: 12px; bottom: calc(72px + env(safe-area-inset-bottom)); width: min(360px, calc(100vw - 24px)); }
+  .hc-bottom-nav {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: calc(60px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--hc-border);
+    background: var(--hc-surface);
+  }
+  .hc-bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--hc-text-3);
+    font-size: 10px;
+    transition: color .15s ease-out, background-color .15s ease-out;
+  }
+  .hc-bottom-nav button svg { width: 18px; height: 18px; }
+  .hc-bottom-nav button:hover,
+  .hc-bottom-nav button.is-active { color: var(--hc-accent); background: var(--hc-surface-2); }
+  .hc-fab {
+    background: var(--hc-ink);
+    position: fixed;
+    right: 18px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    z-index: 45;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border: 0;
+    border-radius: 15px;
+    color: var(--hc-on-ink);
+    box-shadow: 0 8px 22px hsl(var(--primary) / 0.35);
+    transition: transform .15s ease-out, filter .15s ease-out;
+  }
+  .hc-fab svg { width: 20px; height: 20px; }
+  .hc-fab:active { transform: translateY(0); filter: brightness(.96); }
+  .hc-file-row > button { padding: 8px 10px; }
+}
+
+/* On phones the Size and Modified columns are dropped from the row grid (and the
+   matching header labels), leaving Name + always-visible actions — the columns
+   are a desktop affordance, and four fixed columns would crush a 390 px name. */
+@media (max-width: 640px) {
+  .hc-file-row,
+  .hc-list-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .hc-row-size,
+  .hc-row-date,
+  .hc-row-kind,
+  .hc-col-size,
+  .hc-col-date,
+  .hc-col-kind { display: none; }
+  .hc-row-meta { display: block; }
+  /* v1.2.1 (30 Nov 2026): `.hc-avatar` is the header profile menu button
+     (HeaderProfileMenu) — the only `.hc-avatar` in the app. An old
+     `display: none` here hid it on every phone, so the profile menu had no
+     entry point; removed, the header fits with it (actions ~254px at 360px). */
+  /* Phones (v1.2.1, 30 Nov 2026): the header's fixed actions (~391px) overflow
+     a phone viewport and squeeze the search field to zero. Density lives in
+     Settings, so the header control hides here; the ⌘K chip goes too. */
+  .hc-topbar .hc-density-btn { display: none; }
+  .hc-topbar .hc-kbd-inline { display: none; }
+  /* v1.2.2 (30 Nov 2026): the header is one row on a phone — search +
+     avatar + the overflow menu. The breadcrumb, view toggle, Search-all,
+     Settings and theme toggle move into the menu (TopActionsMenu); the "/"
+     kbd goes too. The search field takes the freed width. */
+  .hc-topbar .hc-crumbs { display: none; }
+  .hc-topbar .hc-view-toggle { display: none; }
+  .hc-topbar .hc-cmdk-btn { display: none; }
+  .hc-topbar .hc-settings-btn { display: none; }
+  .hc-topbar .hc-theme-toggle { display: none; }
+  .hc-topbar .hc-search-kbd { display: none; }
+  .hc-topbar .hc-top-menu { display: block; }
+  .hc-app[data-view="grid"] .hc-files { grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 8px; }
+  .hc-app[data-view="grid"] .hc-file-row { min-height: 138px; padding: 12px; }
+  .hc-file-actions { gap: 0; padding-right: 6px; }
+}
+
+@media (max-width: 900px) {
+  .hc-auth-card { grid-template-columns: 1fr; }
+  .hc-auth-brand { border-right: 0; border-bottom: 1px solid var(--hc-border); }
+  .hc-auth-promise { margin-top: 24px; }
+  .hc-benefits { margin-top: 24px; }
+  /* Account stacks to one column — Profile, Sync, Folder sync and Storage full width.
+     v1.2.1 (30 Nov 2026): the `.hc-account` ancestor makes this rule more
+     specific than the base `span 7 / span 5` rules below, so it wins the
+     cascade even though it sits before them — the plain selector lost at
+     every phone width and the page stayed two-column. */
+  .hc-account .hc-account-profile, .hc-account .hc-account-sync, .hc-account .hc-account-desktop-sync, .hc-account .hc-account-storage { grid-column: span 12; }
+}
+
+@media (max-width: 440px) {
+  .hc-auth-stage,
+  .hc-share-stage { padding: 12px; }
+  .hc-auth-pane { padding: 22px 18px; }
+  .hc-auth-brand { padding: 22px 18px; }
+  .hc-topbar { gap: 6px; padding: 0 8px; }
+  .hc-crumb { padding: 4px 5px; font-size: 11px; }
+  .hc-top-actions { gap: 4px; }
+  .hc-content { padding: 12px 8px calc(84px + env(safe-area-inset-bottom)); }
+  .hc-selection-bar { height: auto; padding: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
+/* ==========================================================================
+   QUIET PRECISION — authoritative product design system
+   --------------------------------------------------------------------------
+   ONE token set, copied exactly from `Muse/03-DESIGN-SYSTEM.md` §2 (frozen).
+   The `--hc-*` values are canonical hex. The shadcn-style HSL triplets below
+   are a single bridge so existing Tailwind color utilities keep working; they
+   are derived from the same §2 palette. Dark is the default canvas; `.light`
+   is a first-class override driven by the existing ThemeProvider.
+   ========================================================================== */
+:root,
+.dark {
+  --background: 30 8% 7%;               /* #121110 (hc-bg) */
+  --foreground: 40 20% 93%;            /* #F2EFE9 (hc-text) */
+  --card: 30 8% 10%;                    /* #1B1815 (hc-surface) */
+  --card-foreground: 40 20% 93%;
+  --popover: 30 8% 10%;
+  --popover-foreground: 40 20% 93%;
 
-  to {
-    opacity: 1;
+  --primary: 145 70% 60%;               /* #4ADE80 (hc-accent) */
+  --primary-foreground: 30 8% 7%;
+  --primary-hover: 145 70% 55%;         /* #22C55E (hc-accent-strong) */
+  --secondary: 30 8% 13%;               /* #221F1B (hc-surface-2) */
+  --secondary-foreground: 40 20% 93%;
+  --muted: 30 7% 17%;                   /* #2E2A24 (hc-border) */
+  --muted-foreground: 35 12% 66%;       /* #A8A094 (hc-text-2) */
+  --accent: 145 70% 60%;                /* pine accent */
+  --accent-foreground: 30 8% 7%;
+
+  --destructive: 0 90.6% 70.8%;          /* #F87171 */
+  --destructive-foreground: 216 19% 5%;
+  --success: 158.1 64.4% 51.6%;            /* #34D399 */
+  --success-foreground: 216 19% 5%;
+  --warning: 43.3 96.4% 56.3%;             /* #FBBF24 */
+  --warning-foreground: 216 19% 5%;
+
+  --border: 30 7% 17%;                  /* #2E2A24 */
+  --input: 30 7% 17%;
+  --ring: 145 70% 60%;                   /* #4ADE80 focus */
+  --radius: 8px;
+
+
+  --hc-bg: #121110;
+  --hc-surface: #1B1815;
+  --hc-surface-2: #221F1B;
+  --hc-border: #2E2A24;
+  --hc-border-strong: hsl(30 8% 26%);
+  --hc-text: #F2EFE9;
+  --hc-text-2: #A8A094;
+  --hc-text-3: #7A7268;
+  --hc-ink: #F2EFE9;
+  --hc-on-ink: #121110;
+  --hc-accent: #4ADE80;
+  --hc-accent-strong: #22C55E;
+  --hc-accent-soft: hsl(145 70% 60% / 0.14);
+  --hc-accent-border: hsl(145 70% 60% / 0.3);
+  --hc-focus: hsl(145 70% 60% / 0.5);
+  --hc-success: #34D399;
+  --hc-success-soft: hsl(158.1 64.4% 51.6% / 0.13);
+  --hc-danger: #F87171;
+  --hc-danger-soft: hsl(0 90.6% 70.8% / 0.13);
+  --hc-danger-border: hsl(0 90.6% 70.8% / 0.28);
+  --hc-warning: #FBBF24;
+  --hc-warning-soft: hsl(43.3 96.4% 56.3% / 0.12);
+  --hc-warning-border: hsl(43.3 96.4% 56.3% / 0.22);
+  --hc-backdrop: hsl(30 20% 3% / 0.8);
+  --hc-shadow: 0 18px 50px hsl(30 30% 2% / 0.5);
+  --hc-shadow-modal: 0 24px 80px hsl(30 30% 2% / 0.65);
+
+  --hc-tile-image-bg: #3D4E5E;
+  --hc-tile-image-fg: #FFFFFF;
+  --hc-tile-video-bg: #7E3B2E;
+  --hc-tile-video-fg: #FFFFFF;
+  --hc-tile-audio-bg: #7D5E20;
+  --hc-tile-audio-fg: #FFFFFF;
+  --hc-tile-pdf-bg: #7E3238;
+  --hc-tile-pdf-fg: #FFFFFF;
+  --hc-tile-doc-bg: #6B645A;
+  --hc-tile-doc-fg: #FFFFFF;
+  --hc-tile-folder-bg: #2E2A24;
+  --hc-tile-folder-fg: #FFFFFF;
+  --hc-tile-archive-bg: #7A7268;
+  --hc-tile-archive-fg: #FFFFFF;
+  --hc-tile-design-bg: #14655B;
+  --hc-tile-design-fg: #FFFFFF;
+}
+
+.light {
+  --background: 36 14% 98%;              /* #FAF8F5 (hc-bg) */
+  --foreground: 30 12% 9%;               /* #191612 (hc-text) */
+  --card: 0 0% 100%;                      /* #FFFFFF (hc-surface) */
+  --card-foreground: 30 12% 9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 30 12% 9%;
+
+  --primary: 145 70% 30%;                 /* #15803D (hc-accent) */
+  --primary-foreground: 0 0% 100%;
+  --primary-hover: 145 70% 24%;            /* #166534 (hc-accent-strong) */
+  --secondary: 36 10% 94%;                /* #F3F0EB (hc-surface-2) */
+  --secondary-foreground: 30 12% 9%;
+  --muted: 36 12% 88%;                    /* #E7E2DA (hc-border) */
+  --muted-foreground: 30 8% 44%;          /* #6E675E (hc-text-2) */
+  --accent: 145 70% 30%;
+  --accent-foreground: 30 12% 9%;
+
+  --destructive: 0 72.2% 50.6%;          /* #DC2626 */
+  --destructive-foreground: 0 0% 100%;
+  --success: 161.4 93.5% 30.4%;            /* #059669 */
+  --success-foreground: 0 0% 100%;
+  --warning: 32.1 94.6% 43.7%;             /* #D97706 */
+  --warning-foreground: 0 0% 100%;
+
+  --border: 36 12% 88%;                  /* #E7E2DA */
+  --input: 36 12% 88%;
+  --ring: 145 70% 30%;
+  --radius: 8px;
+
+
+  --hc-bg: #FAF8F5;
+  --hc-surface: #FFFFFF;
+  --hc-surface-2: #F3F0EB;
+  --hc-border: #E7E2DA;
+  --hc-border-strong: hsl(36 12% 78%);
+  --hc-text: #191612;
+  --hc-text-2: #6E675E;
+  --hc-text-3: #9A9287;
+  --hc-ink: #191612;
+  --hc-on-ink: #FAF8F5;
+  --hc-accent: #15803D;
+  --hc-accent-strong: #166534;
+  --hc-accent-soft: hsl(145 70% 30% / 0.08);
+  --hc-accent-border: hsl(145 70% 30% / 0.25);
+  --hc-focus: hsl(145 70% 30% / 0.4);
+  --hc-success: #047857;
+  --hc-success-soft: hsl(161.4 93.5% 30.4% / 0.1);
+  --hc-danger: #B3261E;
+  --hc-danger-soft: hsl(0 72.2% 50.6% / 0.09);
+  --hc-danger-border: hsl(0 72.2% 50.6% / 0.22);
+  --hc-warning: #B45309;
+  --hc-warning-soft: hsl(32.1 94.6% 43.7% / 0.11);
+  --hc-warning-border: hsl(32.1 94.6% 43.7% / 0.2);
+  --hc-backdrop: hsl(30 15% 10% / 0.72);
+  --hc-shadow: 0 12px 34px hsl(30 15% 10% / 0.09);
+  --hc-shadow-modal: 0 24px 70px hsl(30 15% 10% / 0.2);
+
+  --hc-tile-image-bg: #3C4C5D;
+  --hc-tile-image-fg: #FFFFFF;
+  --hc-tile-video-bg: #8A3527;
+  --hc-tile-video-fg: #FFFFFF;
+  --hc-tile-audio-bg: #7A5510;
+  --hc-tile-audio-fg: #FFFFFF;
+  --hc-tile-pdf-bg: #8A2E3A;
+  --hc-tile-pdf-fg: #FFFFFF;
+  --hc-tile-doc-bg: #57534E;
+  --hc-tile-doc-fg: #FFFFFF;
+  --hc-tile-folder-bg: #221E19;
+  --hc-tile-folder-fg: #FFFFFF;
+  --hc-tile-archive-bg: #6B6560;
+  --hc-tile-archive-fg: #FFFFFF;
+  --hc-tile-design-bg: #0F5E54;
+  --hc-tile-design-fg: #FFFFFF;
+}
+
+/* ── Details pane (P5) ───────────────────────────────────────────────────────
+   Docked right-hand panel, not a modal: the list stays visible and usable
+   behind it. Slides in at the spatial budget (250ms); the global
+   reduced-motion rule above zeroes it. On narrow screens it becomes a
+   full-width sheet. */
+.hc-details-pane {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  width: min(360px, 100vw);
+  overflow-y: auto;
+  padding: 20px;
+  border-left: 1px solid var(--hc-border);
+  background: var(--hc-surface);
+  box-shadow: var(--hc-shadow-modal);
+  animation: hc-details-in .25s ease-out both;
+}
+@keyframes hc-details-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+.hc-details-tab {
+  padding: 6px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--hc-text-3);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .15s ease-out, border-color .15s ease-out;
+}
+.hc-details-tab:hover { color: var(--hc-text); }
+.hc-details-tab.is-active { border-bottom-color: hsl(var(--primary)); color: var(--hc-text); }
+/* Details values are instrument readings — sizes, dates, hashes in mono. */
+.hc-details-pane dd { font-family: 'IBM Plex Mono', ui-monospace, "Cascadia Code", Consolas, monospace; }
+/* Preview hero: the lower half of the old pane was empty white space. An
+   image with a ready thumbnail now gets a real 16:10 preview at the top, so
+   the pane shows the file, not just its facts. */
+.hc-details-hero {
+  margin: 0 0 16px;
+  overflow: hidden;
+  border: 1px solid var(--hc-border);
+  border-radius: 12px;
+  background: var(--hc-surface-2);
+}
+.hc-details-hero img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+/* ── Home: quick-access chips + Recents grid (P3, research Top 10 #1/#8) ── */
+.hc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.hc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--hc-border-strong);
+  border-radius: 999px;
+  background: var(--hc-surface);
+  color: var(--hc-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out;
+}
+.hc-chip:hover { background: var(--hc-surface-2); color: var(--hc-text); }
+.hc-recents { margin-bottom: 20px; }
+.hc-recents-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.hc-recents-head h2 { margin: 0; font-size: 13px; font-weight: 640; letter-spacing: -.01em; }
+.hc-recents-all {
+  border: 0;
+  background: transparent;
+  color: hsl(var(--primary));
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hc-recents-all:hover { text-decoration: underline; }
+/* Section head over the root list on Home, so Recents -> list reads as
+   sections with a rhythm, not as a gap before the table. */
+.hc-section-head { margin: 24px 0 10px; }
+.hc-section-head h2 { margin: 0; font-size: 13px; font-weight: 640; letter-spacing: -.01em; }
+/* Recents is a grid now, not a horizontal scroller (feedback round 3,
+   item 4): columns that fit the page width — 2 on a phone, 3 on a small
+   tablet, 4 on a laptop, 5 on a wide desktop — so 8 cards land on two rows
+   at laptop/desktop widths and nothing ever scrolls sideways. */
+.hc-recents-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .hc-recents-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .hc-recents-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .hc-recents-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+/* The card is an <article> now, not a <button>: it carries its own ⋯ menu
+   (item 8), and a button inside a button is invalid. The open target is
+   the inner .hc-recent-open button; the menu trigger sits top-right. */
+.hc-recent-card {
+  position: relative;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--hc-border);
+  border-radius: 12px;
+  background: var(--hc-surface);
+  transition: border-color .15s ease-out, background-color .15s ease-out, box-shadow .15s ease-out, opacity .28s ease-out, transform .28s ease-out;
+}
+.hc-recent-card:hover { border-color: var(--hc-border-strong); background: var(--hc-surface-2); box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .08); }
+.hc-recent-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.hc-recent-card .hc-file-menu {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.hc-recent-name {
+  display: block;
+  margin-top: 8px;
+  overflow: hidden;
+  color: var(--hc-text);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Second line of a Recents card: the short date only. The parent folder used
+   to sit here ("My Files · Nov 24, 2026") but the narrow card has ~142px of
+   inner width and the mono line needs ~145px for 22 characters, so the year
+   clipped to "Nov 24, 2…" in the live check. The folder is still on the
+   card's title tooltip ("name — in My Files"); the date is the signal. */
+.hc-recent-date {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--hc-text-3);
+  font-family: 'IBM Plex Mono', ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Upload mini-bar (P4, research Top 10 #8): a one-line transfer summary
+   above the mobile bottom nav while uploads are active. Desktop has the tray. */
+.hc-upload-minibar { display: none; }
+@media (max-width: 820px) {
+  .hc-upload-minibar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid var(--hc-border-strong);
+    border-radius: 12px;
+    background: var(--hc-surface);
+    box-shadow: var(--hc-shadow-modal);
+    color: var(--hc-text);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+  .hc-upload-minibar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-minibar-view { margin-left: auto; flex: none; color: hsl(var(--primary)); }
+}
+
+/* Track B — viewer overlay */
+.hc-viewer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--hc-backdrop);
+  animation: hc-backdrop-in .16s ease-out both;
+}
+.hc-viewer-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 960px;
+  max-height: 92vh;
+  overflow: hidden;
+  border: 1px solid var(--hc-border);
+  border-radius: 12px;
+  background: var(--hc-surface);
+  box-shadow: var(--hc-shadow-modal);
+  animation: hc-dialog-in .25s ease-out both;
+}
+/* A PDF reads at a document ratio: narrower than the media panel, near full
+   viewport height, so the native frame is a page, not a full-width strip. */
+.hc-viewer-pdf { max-width: 720px; height: 92vh; }
+.hc-viewer-media { max-width: 960px; }
+.hc-viewer-page { max-width: 960px; }
+.hc-viewer-header {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hc-border);
+}
+.hc-viewer-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+}
+/* The PDF frame scrolls internally; the panel body must not scroll under it. */
+.hc-viewer-pdf .hc-viewer-body { overflow: hidden; }
+.hc-viewer-pdf-frame {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid var(--hc-border);
+  border-radius: 8px;
+  background: #fff;
+}
+/* Track D item 6 — maximize: the dialog stretches to the viewport without
+   leaving the page (unlike fullscreen), so Esc still closes the viewer. The
+   sizing itself lives with the safe-area rules below (.hc-viewer-maximized
+   fills the padded backdrop, so it clears the notch / gesture bar). */
+
+/* Track D item 6 — zoomable image: toolbar + stage. The stage is the
+   viewport the image pans inside; at fit the whole image is visible, so
+   the stage shows a default cursor and drags are ignored (the component
+   enforces that too). */
+.hc-zoom { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.hc-zoom-toolbar { display: flex; flex: none; align-items: center; gap: 6px; margin-bottom: 10px; }
+.hc-zoom-level { min-width: 44px; text-align: center; font-size: 12px; color: var(--hc-text-2); }
+.hc-zoom-sep { width: 1px; height: 18px; margin: 0 4px; background: var(--hc-border); }
+.hc-zoom-actual {
+  padding: 4px 8px;
+  border: 1px solid var(--hc-border);
+  border-radius: 6px;
+  background: var(--hc-surface);
+  color: var(--hc-text-2);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.hc-zoom-actual:hover { background: var(--hc-surface-2); }
+.hc-zoom-stage {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-height: 240px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--hc-border);
+  border-radius: 12px;
+  background: var(--hc-surface-2);
+  outline: none;
+  /* v1.2.2 (issue 4): the stage owns touch — a pinch must reach the
+     component even at fit, or the browser claims the gesture for scroll.
+     The viewer body still scrolls from the toolbar and header. */
+  touch-action: none;
+}
+.hc-zoom-stage:focus-visible { box-shadow: 0 0 0 2px hsl(var(--primary)); }
+.hc-zoom-stage--zoomed { cursor: grab; touch-action: none; }
+.hc-zoom-stage--dragging { cursor: grabbing; }
+.hc-zoom-img {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  border-radius: 8px;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+@media (max-width: 640px) {
+  /* v1.2.2 (issue 9): the viewer is a proper full-screen sheet on a phone —
+     no inset panel, no radius, no border. The backdrop padding lives in the
+     v1.2.2 section below, not here: the Track D backdrop rule sets a 16px
+     minimum and sits AFTER this block, so a padding line here loses the
+     cascade and the sheet keeps a 16px inset (caught by the harness). */
+  .hc-viewer-dialog { max-width: none; max-height: none; height: 100%; border: 0; border-radius: 0; }
+  .hc-viewer-pdf { max-width: none; height: 100%; }
+  .hc-viewer-media { max-width: none; }
+  .hc-viewer-page { max-width: none; }
+}
+
+/* Track D — touch targets + safe areas (Phase 2).
+ *
+ * The viewer header / zoom toolbar / file-row ⋯ triggers are 24px
+ * .icon-btns and the player transport is 30px — both far under the 44px
+ * a finger needs. On coarse pointers (phones, tablets) they grow to 44px.
+ * The player row wraps and the volume slider hides under 480px, or the
+ * wider buttons would overflow a 320–360px viewer. */
+@media (pointer: coarse) {
+  .icon-btn { width: 44px; height: 44px; }
+  /* v1.2.2 (issue 7): the desktop hints ("Click to select · double-click
+     to open · Ctrl/Cmd-click…") are mouse/keyboard instructions — they do
+     not belong on a touch device. The text stays in the DOM, so the
+     batch4i-chrome test that pins it still passes. */
+  .hc-help { display: none; }
+  /* Android follow-up: the sign-in method tabs were 32 px — a desktop
+     height. On a touch device every auth control is a 44 px target. */
+  .hc-auth-tab { height: 44px; }
+  .hc-video-btn,
+  .hc-video-btn-small { height: 44px; }
+  .hc-video-btn { width: 44px; }
+  .hc-video-btn-small { min-width: 44px; }
+  .hc-video-controls > .mt-1 { flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .hc-video-volume { display: none; }
+}
+
+/* Track D — the viewer sits in a fixed backdrop, so it must clear the
+ * notch / gesture bar itself: the app chrome's safe-area padding does not
+ * reach it. The maximized dialog fills the padded backdrop rather than
+ * the raw viewport, so it can never slide under a sensor housing. */
+.hc-viewer-backdrop {
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+.hc-viewer-maximized {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+}
+.hc-viewer-pdf.hc-viewer-maximized { height: 100%; }
+
+/* v1.2.2 — viewer actions, PDF viewer, unfinished uploads (30 Nov 2026) ── */
+/* (9) Full-screen sheet on phones: the backdrop clears ONLY the safe-area
+   insets. This sits AFTER the Track D backdrop rule above (16px minimum),
+   which is why it is here and not in the earlier 640px sheet block — same
+   specificity, later wins. The notch and gesture bar are still cleared:
+   env() IS the inset; the 16px minimum was panel aesthetics, not safety. */
+@media (max-width: 640px) {
+  .hc-viewer-backdrop { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+}
+/* (6) The viewer share buttons must not wrap: icon + short label, no wrap,
+   never shrink. The long label shows on desktop; the short one on phones. */
+.hc-viewer-action { white-space: nowrap; flex-shrink: 0; }
+.hc-viewer-action-short { display: none; }
+@media (max-width: 640px) {
+  .hc-viewer-action-long { display: none; }
+  .hc-viewer-action-short { display: inline; }
+}
+/* (5) The header overflow menu: hidden on desktop (the controls are inline
+   there), a relative anchor on phones. The popup reuses the profile menu's
+   styling, so the two menus are one look. */
+.hc-top-menu { position: relative; flex: none; display: none; }
+/* (2) PDF viewer: toolbar + scrollable stage + canvas page. The stage owns
+   touch (pinch) so it takes touch-action none, like the zoom stage. */
+.hc-pdf { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.hc-pdf-toolbar { display: flex; flex: none; align-items: center; gap: 6px; margin-bottom: 10px; }
+.hc-pdf-page { min-width: 92px; text-align: center; font-size: 12px; color: var(--hc-text-2); }
+.hc-pdf-stage { position: relative; flex: 1; min-height: 240px; overflow: auto; border: 1px solid var(--hc-border); border-radius: 12px; background: var(--hc-surface-2); touch-action: none; }
+.hc-pdf-canvas { display: block; margin: 0 auto; background: #fff; border-radius: 4px; }
+/* (8) Unfinished uploads section: a bordered card above the main list,
+   collapsed by default; the chevron turns when it opens. The inner list is
+   borderless — .hc-files is a bordered box itself, and two borders would
+   double up. */
+.hc-unfinished { margin: 0 0 12px; border: 1px solid var(--hc-border); border-radius: 12px; background: var(--hc-surface); }
+.hc-unfinished-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: transparent; color: var(--hc-text); font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
+.hc-unfinished-head:hover { background: var(--hc-surface-2); }
+.hc-unfinished-chevron { flex: none; color: var(--hc-text-3); transition: transform .15s ease-out; }
+.hc-unfinished-chevron.is-open { transform: rotate(180deg); }
+.hc-unfinished-hint { margin-left: auto; color: var(--hc-text-3); font-size: 11px; font-weight: 400; }
+.hc-unfinished-list { margin: 0; border: 0; border-radius: 0; border-top: 1px solid var(--hc-border); }
+@media (max-width: 480px) {
+  .hc-unfinished-hint { display: none; }
+}
+
+/* Track C — shell / account / sidebar (feedback round 27 Nov 2026) ───────── */
+/* (4) Sidebar Upload: full-width ink CTA under the brand, the same class as
+   the page-head button so the one primary action stays one look. */
+.hc-sidebar-upload { width: 100%; margin-top: 2px; }
+/* (8) Collapse toggle: quiet icon button at the end of the brand row. */
+.hc-sidebar-collapse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--hc-text-3);
+  cursor: pointer;
+  transition: background-color .15s ease-out, color .15s ease-out;
+}
+.hc-sidebar-collapse:hover { background: var(--hc-surface-2); color: var(--hc-text); }
+/* (8) Collapsed shell, desktop only: the 68 px icon rail the 821–1100 px
+   breakpoint already uses. Below 1101 px the sidebar is already a rail or
+   hidden, so the toggle hides there instead of fighting the breakpoint. */
+@media (max-width: 1100px) {
+  .hc-sidebar-collapse { display: none; }
+}
+@media (min-width: 1101px) {
+  .hc-app.is-collapsed { grid-template-columns: 68px minmax(0, 1fr); }
+  .hc-app.is-collapsed .hc-sidebar { align-items: center; padding: 16px 8px; }
+  .hc-app.is-collapsed .hc-sidebar-brand { flex-direction: column; gap: 12px; padding: 2px 0 18px; }
+  .hc-app.is-collapsed .hc-sidebar-collapse { margin-left: 0; }
+  .hc-app.is-collapsed .hc-wordmark,
+  .hc-app.is-collapsed .hc-nav-btn span,
+  .hc-app.is-collapsed .hc-nav-badge,
+  .hc-app.is-collapsed .hc-storage,
+  .hc-app.is-collapsed .hc-device-note,
+  .hc-app.is-collapsed .hc-sidebar-upload span { display: none; }
+  .hc-app.is-collapsed .hc-nav-btn { justify-content: center; width: 42px; padding: 0; }
+  .hc-app.is-collapsed .hc-sidebar-upload { width: 42px; padding: 0; }
+  .hc-app.is-collapsed .hc-toasts { left: calc(68px + 20px); }
+}
+/* (5) Account page: one-column stack of cards. */
+/* Account fills the content width: a 12-column grid, Profile and Sync side by
+   side on desktop, Folder sync and Storage as full-width cards below them —
+   never a narrow centred column floating in empty space. Every card on the
+   page must declare its span: a card without one auto-places into a single
+   1fr track (~86 px at desktop width) and its rows wrap one character per
+   line — the 29 Nov 2026 Folder sync regression (screenshot
+   image-1adf6b62.png). */
+.hc-account { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.hc-account-profile { grid-column: span 7; }
+.hc-account-sync { grid-column: span 5; }
+.hc-account-desktop-sync { grid-column: span 12; }
+.hc-account-storage { grid-column: span 12; }
+/* Storage reads as figures, not a label/value list: one cell per number,
+   label above the value. */
+.hc-account-storage .hc-account-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 28px; }
+.hc-account-storage .hc-account-rows > div { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 0; }
+.hc-account-storage .hc-account-rows dd { text-align: left; font-size: 14px; font-weight: 600; }
+/* Phones (v1.2.1, 30 Nov 2026): the storage-rows override used to sit BEFORE
+   the base rule above, so the later 3-column rule won the cascade (same
+   specificity) and the figures stayed three-across on phones. Re-asserted
+   here, after the base rule, where the cascade lets it win. (The card-span
+   override above is fixed by specificity instead: a pre-existing test pins
+   its place in the first ≤900px block.) */
+@media (max-width: 640px) {
+  /* Account storage stats stack to one column — three across would crush the figures. */
+  .hc-account-storage .hc-account-rows { grid-template-columns: 1fr; }
+  .hc-account-storage .hc-account-rows > div { flex-direction: row; align-items: center; justify-content: space-between; }
+  .hc-account-storage .hc-account-rows dd { text-align: right; }
+}
+.hc-account-card { padding: 16px; border: 1px solid var(--hc-border); border-radius: 8px; background: var(--hc-surface); }
+.hc-account-card h2 { margin: 0 0 12px; color: var(--hc-text); font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
+.hc-account-head { display: flex; align-items: center; gap: 12px; }
+.hc-account-avatar { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--hc-ink); color: var(--hc-on-ink); font-size: 18px; font-weight: 600; object-fit: cover; }
+.hc-account-name { margin: 0; color: var(--hc-text); font-size: 15px; font-weight: 600; line-height: 1.3; }
+.hc-account-sub { margin: 2px 0 0; color: var(--hc-text-2); font-size: 12px; }
+.hc-account-badges { margin: 6px 0 0; }
+.hc-account-badges span { display: inline-block; margin-right: 6px; padding: 2px 8px; border: 1px solid var(--hc-border); border-radius: 999px; background: var(--hc-surface-2); color: var(--hc-text-2); font-size: 11px; font-weight: 600; }
+.hc-account-rows { margin: 14px 0 0; }
+.hc-account-rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--hc-border); }
+.hc-account-rows dt { flex: none; color: var(--hc-text-3); font-size: 12px; }
+.hc-account-rows dd { min-width: 0; margin: 0; color: var(--hc-text); font-size: 12px; text-align: right; overflow-wrap: anywhere; }
+/* Folder sync: the Windows path is one unbreakable token, so it truncates
+   with an ellipsis instead of wrapping — never `break-all` / `anywhere`,
+   which broke it one character per line when the card was a ~10 px sliver.
+   The full path stays available as the cell's `title` (see AccountPage). */
+.hc-account-desktop-sync .hc-account-path { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; overflow-wrap: normal; }
+.hc-account-note { margin: 12px 0 0; color: var(--hc-text-3); font-size: 11.5px; line-height: 1.55; }
+.hc-account-switch { display: flex; align-items: center; gap: 8px; color: var(--hc-text); font-size: 13px; font-weight: 600; cursor: pointer; }
+.hc-account-switch input { width: 16px; height: 16px; accent-color: var(--hc-accent); }
+/* Account buttons must never spill out of their card. The base
+   `.hc-upload-btn` is inline-flex with a fixed 36px height, so at a narrow
+   card width its label wrapped ("Sync folder" / "now") and the second line
+   spilled out of the button box over the note below it — the 29 Nov 2026
+   scrolled shot. In an account card the button caps at the card width
+   (border-box, so padding is inside the cap) and grows taller when its
+   label wraps instead of spilling; the single-line height is unchanged. */
+.hc-account-card .hc-upload-btn { margin-top: 14px; max-width: 100%; height: auto; min-height: 36px; padding: 8px 15px; }
+/* (9) Trash owns its list: a bordered list in every view mode. It deliberately
+   has no grid-view restyling — grid view must never turn it into cards. */
+.hc-trash-list { margin: 8px 0 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--hc-border); border-radius: 8px; background: var(--hc-surface-2); }
+.hc-trash-row { min-height: 56px; padding: 8px 12px; border-bottom: 1px solid var(--hc-border); transition: background-color .15s ease-out, opacity .28s ease-out, transform .28s ease-out; }
+.hc-trash-row:last-child { border-bottom: 0; }
+.hc-trash-row:hover { background: var(--hc-surface); }
+/* The 821–1100 px rail (existing breakpoint): the sidebar Upload button
+   becomes icon-only like the nav buttons, instead of overflowing the rail. */
+@media (max-width: 1100px) and (min-width: 821px) {
+  .hc-sidebar-upload { width: 42px; padding: 0; }
+  .hc-sidebar-upload span { display: none; }
+}
+/* Mobile bottom nav gains Account as a fifth item. */
+@media (max-width: 820px) {
+  .hc-bottom-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* Track A — sign-in / first load */
+
+/* Auth method tabs: the icons were 13px inline SVGs sitting on the text baseline,
+   which read as small and misplaced. The tab is a centred flex row now, and the
+   icon is a fixed 16px that cannot drift off the label's centre line. */
+.hc-auth-tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.hc-auth-tab svg { flex: none; width: 16px; height: 16px; }
+
+/* Leading icon inside an input (phone, code, cloud password). The icon is
+   centred on the input's own box — top 50% of the field wrapper, translated
+   back by half its height — so it can never sit shifted up the way an
+   inline icon aligned to the text baseline did. The wrapper carries the
+   margin the input used to carry, so the icon's 50% is the input's 50%. */
+.hc-field { position: relative; display: block; }
+.hc-field-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: var(--hc-text-3);
+  pointer-events: none;
+}
+.hc-field .input-premium { padding-left: 32px; }
+
+/* ==========================================================================
+   Landing page (Track B — Phase 1, PLAN §2)
+   --------------------------------------------------------------------------
+   Landing-only styles. Ink & Pine tokens only: warm paper, ink text, one
+   pine accent. No gradients, no indigo/purple in the UI (the logo is the
+   one exception, and it lives in Brand.tsx, not here). All motion uses
+   the shared easing cubic-bezier(0.22, 1, 0.36, 1); everything animated
+   in CSS switches off under prefers-reduced-motion.
+   ========================================================================== */
+.landing {
+  min-height: 100vh;
+  background: var(--hc-bg);
+  color: var(--hc-text);
+}
+.landing section[id] {
+  scroll-margin-top: 76px;
+}
+
+/* ── Nav ─────────────────────────────────────────────────────────────── */
+.landing-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--hc-border);
+  background: var(--hc-bg);
+}
+.landing-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 1152px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.landing-nav-brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+.landing-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+}
+.landing-nav-links a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--hc-text-2);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .18s cubic-bezier(0.22, 1, 0.36, 1), background-color .18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.landing-nav-links a:hover {
+  background: var(--hc-surface-2);
+  color: var(--hc-text);
+}
+.landing-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.landing-nav-cta {
+  height: 36px;
+  white-space: nowrap;
+}
+.landing-nav-toggle {
+  display: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--hc-border);
+  border-radius: 8px;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+}
+.landing-nav-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 24px 16px;
+  border-top: 1px solid var(--hc-border);
+}
+.landing-nav-mobile a {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--hc-text-2);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.landing-nav-mobile a:hover {
+  background: var(--hc-surface-2);
+  color: var(--hc-text);
+}
+.landing-nav-mobile .btn-primary {
+  justify-content: center;
+  margin-top: 8px;
+}
+/* Theme switcher: Sun/Moon/Monitor icon button, Light → Dark → System.
+   Same 36px square as the hamburger; token colours, so it reads in both
+   modes. The desktop instance hides on phones — the mobile menu carries
+   its own below. */
+.landing-nav-theme {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--hc-border);
+  border-radius: 8px;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  cursor: pointer;
+  transition: background-color .18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.landing-nav-theme:hover {
+  background: var(--hc-surface-2);
+}
+.landing-nav-mobile-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--hc-border);
+  color: var(--hc-text-2);
+  font-size: 15px;
+  font-weight: 500;
+}
+@media (max-width: 767px) {
+  .landing-nav-links,
+  .landing-nav-cta,
+  .landing-nav-theme-desktop {
+    display: none;
+  }
+  .landing-nav-toggle {
+    display: grid;
+  }
+}
+
+/* ── Hero ────────────────────────────────────────────────────────────── */
+/* Round 3 — PINNED hero: the section is ~250vh tall on desktop with a
+   sticky 100vh inner, so the scroll exit spans ~150vh of scrolling
+   instead of flattening away in one viewport. The proof strip is a
+   sibling after the section (Hero.tsx), arriving as the pin releases.
+   No pinning under reduced motion or ≤900px (overrides below): a
+   pinned section there would trap the user / crowd the small screen. */
+.landing-hero {
+  height: 250vh;
+  border-bottom: 1px solid var(--hc-border);
+}
+.landing-hero-inner {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  /* VISIBILITY FIX (28 Nov 2026) — the old min-height: 620px was taller
+     than short viewports, so at 1024×514 the inner ran 106px past the
+     fold and its absolute bottom:20px chapter strip (and scroll cue)
+     were never visible. The min-height must never exceed the viewport. */
+  min-height: min(620px, 100vh);
+  box-sizing: border-box;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 72px 24px 56px;
+}
+/* Short viewports: tighter vertical padding so the copy still fits
+   inside the shortened inner (top stays 72px — the sticky nav needs
+   the clearance). */
+@media (max-height: 640px) {
+  .landing-hero-inner {
+    padding-bottom: 40px;
+  }
+}
+/* The shell fallback (LandingShell.tsx) is static first paint, never
+   pinned: its hero must not reserve 250vh while the lazy page loads. */
+.landing-shell .landing-hero {
+  height: auto;
+}
+.landing-shell .landing-hero-inner {
+  position: static;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+/* SCALE FIX (29 Nov 2026) — the shell matches the live hero's LAYOUT
+   on desktop (data-pinned selects the full-bleed visual), so first
+   paint is the real hero, not a small poster in a grid column. The
+   shell never scroll-pins: the inner is relative (never sticky) and
+   the section stays height auto. The shell poster is a direct child
+   of the visual (no enter wrapper), so it needs its own end rule.
+   ROUND 5 (29 Nov 2026, bug 2) — the selectors below were BROKEN
+   TWICE. First as a compound selector demanding ONE element with the
+   class landing-shell AND the data-pinned attribute; then (round 5's
+   first attempt) as one element with classes landing-shell AND
+   landing-hero AND the attribute. Neither exists: landing-shell is on
+   the OUTER div, while landing-hero + data-pinned are on the
+   <section> (a descendant). The selector must be a DESCENDANT chain:
+   .landing-shell .landing-hero[data-pinned="true"] — the outer div,
+   then the section — with a further descendant for the inner/visual.
+   (Verified in the headless rig, 29 Nov ~05:05 IST: the first
+   attempt left the poster centred at x=503 — the rule never matched.)
+   The corrected rule right-aligns the poster (x≈1006 at 1919px),
+   matching the live hero's rest framing. */
+.landing-shell .landing-hero[data-pinned="true"] .landing-hero-inner {
+  position: relative;
+  height: 100vh;
+}
+.landing-shell .landing-hero[data-pinned="true"] .landing-hero-visual {
+  justify-items: end;
+}
+.landing-eyebrow {
+  margin: 0;
+  color: var(--hc-accent-strong);
+  font-family: 'IBM Plex Mono', ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.landing-headline {
+  margin: 18px 0 0;
+  color: var(--hc-text);
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.4rem, 5.4vw, 3.9rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.06;
+}
+.landing-subhead {
+  max-width: 34rem;
+  margin: 20px 0 0;
+  color: var(--hc-text-2);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.landing-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.landing-cta-primary {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+.landing-cta-secondary {
+  height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.landing-trust {
+  margin: 18px 0 0;
+  color: var(--hc-text-3);
+  font-size: 13px;
+}
+.landing-hero-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+}
+.hero-poster {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+}
+.hero-scene {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+}
+.hero-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Entrance wrapper (hero rebuild): the inner div carries the entrance
+   rise; the outer one is a plain grid. Neither carries scroll
+   transforms any more — the visual never moves or fades (scale fix,
+   29 Nov 2026); the pin release is the exit. Both are plain grids so
+   the scene/poster keep their own sizing. */
+.landing-hero-visual-motion,
+.landing-hero-visual-enter {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+/* SCALE FIX (29 Nov 2026) — the doorway never filled the viewport
+   because the canvas lived in the right grid column (~27% of a 1919px
+   viewport). On the pinned desktop hero the visual breaks out of the
+   1152px container: absolute, full-viewport width, anchored to the
+   sticky inner — and the inner stops clipping it. The copy paints
+   above the canvas; the scene frames the vault right of the copy at
+   rest (vaultFrameOffsetX) and centres it as the copy fades. The
+   100vw breakout must not create a horizontal scrollbar on
+   classic-scrollbar systems, so the section clips the overhang —
+   clip, not hidden, because hidden would break the sticky pin.
+   ROUND 9 (29 Nov 2026) — the breakout is centred WITHOUT a
+   transform: left:50% + right:50% + margin-left/right:-50vw gives
+   exactly the same box (width 100vw, left edge at the viewport
+   edge) as the old `width:100vw; transform:translateX(-50%)`. The
+   transform was the ONLY transform on the visual chain, and the
+   live diagnosis (hero-round9-progress.md) pins the exit band on
+   the sticky-inner → TRANSFORMED-visual → WebGL-canvas layer
+   chain: in the live (headed/real-GPU) browser the canvas layer
+   drifts up from its DOM box by (scrollY − ~1529)px. Removing the
+   transform removes the nested composited-layer boundary, leaving
+   a plain absolute box in the sticky inner — the exact
+   configuration the rig verifies as correct. Do NOT put a
+   transform back on this rule: heroRound9.test.ts pins it. */
+.landing-hero[data-pinned="true"] {
+  overflow-x: clip;
+}
+.landing-hero[data-pinned="true"] .landing-hero-inner {
+  overflow: visible;
+}
+.landing-hero[data-pinned="true"] .landing-hero-visual {
+  position: absolute;
+  inset: 0;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  min-height: 0;
+  z-index: 0;
+}
+.landing-hero[data-pinned="true"] .landing-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+/* The full height chain, so the canvas fills the viewport instead of
+   collapsing to its 320px floor. */
+.landing-hero[data-pinned="true"] .landing-hero-visual-motion,
+.landing-hero[data-pinned="true"] .landing-hero-visual-enter,
+.landing-hero[data-pinned="true"] .hero-scene {
+  height: 100%;
+}
+/* The poster is framed like the scene — right of the copy, large — so
+   the poster → 3D handover is a like-for-like swap, not a composition
+   jump. */
+.landing-hero[data-pinned="true"] .landing-hero-visual-enter {
+  justify-items: end;
+}
+.landing-hero[data-pinned="true"] .hero-poster {
+  width: min(760px, 46vw);
+  max-width: none;
+  margin-right: 8vw;
+}
+/* The poster is the mobile hero visual: a slow 6px drift keeps it alive
+   where there is no WebGL. Disabled under reduced motion below. */
+.hero-poster {
+  animation: hero-poster-drift 7s ease-in-out infinite;
+}
+@keyframes hero-poster-drift {
+  0%,
+  100% {
     transform: translateY(0);
   }
+  50% {
+    transform: translateY(-6px);
+  }
 }
-
-/* Swipe gestures support */
-.swipeable {
-  touch-action: pan-y;
+/* T1 mobile animation (30 Nov 2026) — the hero on mobile is the
+   poster only (WebGL is desktop >900px), and the 6px drift above was
+   imperceptible on a phone. These three add visible life INSIDE the
+   poster SVG, where it costs almost nothing: the door swings ~2.5°
+   about its hinge (129,290), the clouds drift a few px, the dust
+   motes twinkle. Transform/opacity only — no layout, no paint of new
+   layers, whole-second loops, and all killed under
+   prefers-reduced-motion below. They target .hero-poster descendants
+   ONLY: nothing here touches the parked exit-band chain
+   (.landing-hero* / .hero-scene*), and the door's rotate(-14)
+   attribute is untouched (heroRound8 geometry reads it). */
+.hero-poster-door {
+  transform-box: view-box;
+  transform-origin: 129px 290px;
+  animation: hero-poster-door 9s ease-in-out infinite alternate;
 }
-
-/* Card press effect for file cards on mobile */
-@media (max-width: 768px) {
-  .file-card:active {
-    transform: scale(0.98) !important;
-    transition: transform 0.15s ease !important;
+@keyframes hero-poster-door {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+.hero-poster-cloud {
+  animation: hero-poster-cloud 11s ease-in-out infinite alternate;
+}
+@keyframes hero-poster-cloud {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(12px);
+  }
+}
+.hero-poster-cloud-far {
+  animation: hero-poster-cloud-far 13s ease-in-out infinite alternate;
+}
+@keyframes hero-poster-cloud-far {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-10px);
+  }
+}
+.hero-poster-motes {
+  animation: hero-poster-motes 5s ease-in-out infinite alternate;
+}
+@keyframes hero-poster-motes {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 0.15;
+  }
+}
+/* Scroll cue: a thin track with a static pine mark, fading out (via
+   Motion) once the visitor starts scrolling. The dot does not animate:
+   the 300 ms motion budget in designTokens.test.ts caps CSS animation
+   durations, and the cue's motion is the fade itself. Desktop only —
+   on mobile the hero already fills the first screen. */
+.landing-scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto;
+  padding: 0 24px 4px;
+  color: var(--hc-text-3);
+  font-family: 'IBM Plex Mono', ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.landing-scroll-hint-track {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 32px;
+  overflow: hidden;
+  background: var(--hc-border);
+}
+.landing-scroll-hint-dot {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 1px;
+  height: 10px;
+  background: var(--hc-accent-strong);
+}
+/* Round 3 — the cue lives inside the sticky inner (Hero.tsx), pinned
+   to its foot: in flow it would sit a viewport down once the inner
+   pins. Absolutely positioned, so it is not a grid item. */
+.landing-hero-inner .landing-scroll-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 0;
+}
+/* Ritual follow-up (28 Nov 2026) — the mono chapter instrument: the
+   pinned scroll's four beats + dial readout + thin pine progress rule.
+   Bottom-left of the sticky inner, opposite the centred scroll cue.
+   No animation, no transition: the active chapter flips instantly and
+   the rule's width is driven by Motion in JS, so nothing here can
+   breach the 300 ms motion budget in designTokens.test.ts.
+   ROUND 5 (29 Nov 2026, bug 6d) — FIXED to the viewport bottom, not
+   absolute in the sticky inner: the inner starts 65px below the
+   in-flow nav, so its absolute bottom:20px strip rendered at y=1018
+   — fully below the 998px fold at rest, and cut off at the bottom
+   edge after a reload. Fixed, it is visible and consistent from the
+   first frame. left aligns it with the inner (centred max-width
+   1152px + 24px padding = 50vw − 552px, floored at 24px on narrow
+   screens). pointer-events:none so it never intercepts clicks. No
+   transformed ancestor exists (the visual's translateX(-50%) is on
+   a sibling, the section only clips x), so fixed positioning holds.
+   The strip fades out as p→1 (Hero.tsx stripOpacity), so it never
+   lingers over the facts section after the pin releases. */
+.landing-ritual-strip {
+  position: fixed;
+  left: max(24px, calc(50vw - 552px));
+  bottom: 20px;
+  z-index: 2;
+  pointer-events: none;
+  color: var(--hc-text-3);
+  font-family: 'IBM Plex Mono', ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.landing-ritual-chapters {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.landing-ritual-chapters li {
+  opacity: .45;
+  white-space: nowrap;
+}
+.landing-ritual-chapters li.is-active {
+  opacity: 1;
+  color: var(--hc-text);
+}
+.landing-ritual-chapters li.is-active .landing-ritual-num {
+  color: var(--hc-accent-strong);
+}
+.landing-ritual-label {
+  margin-left: 4px;
+}
+.landing-ritual-readout {
+  margin-left: 6px;
+  color: var(--hc-accent-strong);
+}
+.landing-ritual-rule {
+  width: 100%;
+  height: 1px;
+  margin-top: 8px;
+  background: var(--hc-border);
+}
+.landing-ritual-rule span {
+  display: block;
+  height: 1px;
+  background: var(--hc-accent-strong);
+}
+@media (max-width: 900px) {
+  .landing-scroll-hint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-poster {
+    animation: none;
+  }
+  /* T1 (30 Nov 2026) — the inner poster groups carry their own
+     animations; the svg-level rule above does not stop those. */
+  .hero-poster * {
+    animation: none;
+  }
+  /* Round 3 — no pinning under reduced motion: normal flow, the
+     poster is the visual and nothing scroll-transforms. */
+  .landing-hero {
+    height: auto;
+  }
+  .landing-hero-inner {
+    position: static;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+}
+@media (max-width: 900px) {
+  /* Round 3 — no pinning on mobile: normal flow, poster only. */
+  .landing-hero {
+    height: auto;
+  }
+  .landing-hero-inner {
+    position: static;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 56px 24px 48px;
+  }
+  .landing-hero-visual {
+    order: 2;
+    min-height: 0;
   }
 }
 
-/* Smooth page transitions */
-.page-enter {
-  opacity: 0;
-  transform: translateX(20px);
+/* ── Proof strip — honest facts only (LANDING-RESEARCH §7) ───────────── */
+.landing-proof {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+}
+.landing-proof-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--hc-border);
+  border-radius: 12px;
+  background: var(--hc-surface);
+}
+.landing-proof-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border-left: 1px solid var(--hc-border);
+}
+.landing-proof-item:first-child {
+  border-left: 0;
+}
+.landing-proof-title {
+  color: var(--hc-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.landing-proof-detail {
+  color: var(--hc-text-3);
+  font-size: 12px;
+  line-height: 1.45;
+}
+@media (max-width: 900px) {
+  .landing-proof-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .landing-proof-item {
+    border-top: 1px solid var(--hc-border);
+  }
+  .landing-proof-item:nth-child(-n+2) {
+    border-top: 0;
+  }
+  .landing-proof-item:nth-child(odd) {
+    border-left: 0;
+  }
+}
+@media (max-width: 480px) {
+  .landing-proof-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landing-proof-item {
+    border-left: 0;
+    border-top: 1px solid var(--hc-border);
+  }
+  .landing-proof-item:first-child {
+    border-top: 0;
+  }
 }
 
-.page-enter-active {
-  opacity: 1;
-  transform: translateX(0);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+/* ── Final CTA ───────────────────────────────────────────────────────── */
+.landing-final {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 88px 24px 96px;
+  text-align: center;
 }
-
-.page-exit {
-  opacity: 1;
-  transform: translateX(0);
+.landing-final-title {
+  margin: 0 auto;
+  max-width: 32rem;
+  color: var(--hc-text);
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.15;
 }
-
-.page-exit-active {
-  opacity: 0;
-  transform: translateX(-20px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+.landing-final-sub {
+  margin: 14px auto 0;
+  max-width: 30rem;
+  color: var(--hc-text-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.landing-final .btn-primary {
+  margin-top: 28px;
 }

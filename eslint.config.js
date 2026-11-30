@@ -5,7 +5,18 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist"] },
+  {
+    ignores: [
+      "dist",
+      // Native shells: build artifacts and generated platform code are not ours
+      // to lint. src-tauri/target and android/ hold generated output; only
+      // src-tauri/{src,capabilities} and android/app/src/main are hand-written.
+      "src-tauri/target",
+      "src-tauri/gen",
+      "android",
+      "resources",
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

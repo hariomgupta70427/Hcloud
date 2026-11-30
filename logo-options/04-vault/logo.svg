@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <title>HCloud — The Vault</title>
+  <!-- An arch doorway on a baseline — a vault, a safe place — with a pine
+       keyhole at its centre. Storage as safekeeping, not weather. -->
+  <path d="M11 34 V19 A9 9 0 0 1 29 19 V34" stroke="var(--hc-ink, #191612)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M7 34 H33" stroke="var(--hc-ink, #191612)" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="20" cy="21" r="3" fill="var(--hc-accent-strong, #166534)"/>
+  <path d="M18.4 23.5 L21.6 23.5 L22.8 28.5 L17.2 28.5 Z" fill="var(--hc-accent-strong, #166534)"/>
+</svg>

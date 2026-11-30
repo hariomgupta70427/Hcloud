@@ -24,7 +24,8 @@
 
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@hcloud/core/*": ["./packages/core/src/*"]
     }
   },
   "include": ["src"]

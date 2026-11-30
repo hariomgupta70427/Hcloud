@@ -1,0 +1,45 @@
+[package]
+name = "hcloud"
+version = "1.2.4"
+description = "HCloud desktop shell — the HCloud web app (Telegram-backed cloud storage) in a Tauri 2 window"
+authors = ["HCloud"]
+edition = "2021"
+
+[build-dependencies]
+# NOTE: tauri-build versions on its own line — 2.7.6 is the companion of
+# tauri 2.12.7 (there is no tauri-build 2.12.x). The CVE-2026-42184 pin
+# (>=2.12.7) applies to the `tauri` runtime crate below.
+tauri-build = { version = "=2.7.6", features = [] }
+
+[dependencies]
+# Track C tray (29 Nov 2026): `tray-icon` for the system tray icon +
+# menu. The tray reuses the app's window icon (the bundled
+# `icons/icon.png`) — no new asset, no extra image feature.
+tauri = { version = "=2.12.7", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Track C (Phase 3 sync engine): notify watcher + SQLite state DB + limits.
+# Added 2026-11-28; Track A owns the shell above, these are engine-only deps.
+notify = "8"
+notify-debouncer-full = "0.6"
+rusqlite = { version = "0.37", features = ["bundled"] }
+sha2 = "0.10"
+hex = "0.4"
+thiserror = "2"
+walkdir = "2"
+base64 = "0.23"
+
+# Windows round 2 item 5: native folder picker for "sync this folder"
+# (the browser picker/drop never exposes an absolute path). `rfd` uses
+# the native IFileDialog on Windows; no Tauri plugin or capability
+# entry is needed for a plain command.
+rfd = "0.15"
+
+# Windows-only: stable file identity via GetFileInformationByHandle.
+# (Linux uses (dev, inode); see src/sync/identity.rs.)
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_Security"] }
+
+[profile.dev]
+incremental = true

@@ -59,6 +59,15 @@ message; hard delete removes the Telegram message and may only be performed by t
 
 - One stage per session. At the end of a stage, update `docs/ARCHITECTURE-V3.md` and append the
   proof artifacts.
+- **State the verification status of every deliverable explicitly.** If code has not been executed
+  against real Telegram, say *"not executed against Telegram; <what stood in for it> is the
+  substitute"* — never describe built output, string presence in a chunk, or a passing unit test as
+  if it were verified runtime behaviour. Four consecutive stages shipped with the owner's first run
+  as the code's first execution; that is acceptable only when it is said out loud.
+- **A dependency's licence must be read from the repository's licence file before it is proposed**,
+  and recorded in ARCHITECTURE-V3 §23.1. A recalled licence does not count. A repository with no
+  licence file is all-rights-reserved and unusable, not "unverified". No GPL or AGPL component may
+  be linked into the web, Android or desktop builds — that would force HCloud itself to be GPL.
 - **A stage is not complete without its gate artifacts pasted into the doc.** Do not self-declare
   completion. Gates are listed per stage in the architecture doc and include, as applicable:
   HTTP/curl transcripts, a SHA-256 match on a >2 GB multi-part file, resume-after-refresh, a
@@ -77,6 +86,11 @@ Violating any of these is a bug regardless of what else works:
 4. `parentId` is `string | null`, never `''`.
 5. One MTProto client per browser, owned by the SharedWorker.
 6. Every destructive operation goes through the single funnel.
+7. **File parts are posted as documents (`forceFile: true`), never as video or photo media.**
+   Telegram may re-encode photo and video media. The Merkle root is over the bytes that left the
+   `File`, so a re-encode changes the root — and since the root is also the dedupe id, it would turn
+   lossless storage into silently lossy storage while making the verification step report corruption
+   on correct transfer code. See ARCHITECTURE-V3 §4.1b.
 
 Never market "unlimited storage" in the UI or the repo.
 

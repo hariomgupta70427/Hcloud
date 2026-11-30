@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "hcnsec/kimi-k3#high",
+  "default_agent": "build",
+  "instructions": ["AGENTS.md"],
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 15000 },
+    "buffer": "15%"
+  },
+  "watcher": {
+    "ignore": ["dist/**", "coverage/**", "src-tauri/target/**", "node_modules/**"]
+  },
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": ".env", "effect": "ask" },
+    { "action": "read", "resource": ".env.*", "effect": "ask" },
+    { "action": "read", "resource": ".env.example", "effect": "allow" },
+    { "action": "edit", "resource": ".env", "effect": "deny" },
+    { "action": "edit", "resource": ".env.*", "effect": "deny" },
+    { "action": "edit", "resource": ".env.example", "effect": "allow" },
+    { "action": "edit", "resource": "Muse/02-ARCHITECTURE.md", "effect": "ask" },
+    { "action": "edit", "resource": "Muse/09-DECISIONS.md", "effect": "ask" },
+    { "action": "edit", "resource": "golden/**", "effect": "ask" },
+    { "action": "edit", "resource": "**/*.snap", "effect": "ask" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git reset --hard *", "effect": "deny" },
+    { "action": "shell", "resource": "git clean *", "effect": "deny" },
+    { "action": "shell", "resource": "git checkout -- *", "effect": "deny" },
+    { "action": "shell", "resource": "git restore *", "effect": "deny" },
+    { "action": "shell", "resource": "git rebase *", "effect": "deny" },
+    { "action": "shell", "resource": "npm publish *", "effect": "deny" },
+    { "action": "shell", "resource": "vercel --prod *", "effect": "deny" }
+  ]
+}

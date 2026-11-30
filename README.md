@@ -1,269 +1,150 @@
-# HCloud - Modern Cloud Storage Web Application
+# HCloud
 
-A modern, feature-rich cloud storage web application built with React, TypeScript, Firebase, and Tailwind CSS.
+**Free cloud storage on your own Telegram.** HCloud turns a private channel in
+your Telegram account into a cloud drive: upload, organize, stream and share
+files from any device — with **no signup form and no server of ours in the
+path**. Your browser (or app) talks MTProto directly to Telegram; the session
+key never leaves your device.
 
-## 🚀 Features
+Sign in by scanning one QR code with Telegram. That's the whole onboarding.
 
-- **Authentication**: Email/password and Google OAuth login
-- **File Management**: Upload, download, delete, and organize files
-- **Folder Structure**: Create and manage folder hierarchies
-- **Real-time Updates**: Live file and folder synchronization
-- **Responsive Design**: Works on desktop and mobile devices
-- **Dark/Light Theme**: System-aware theme switching
-- **File Preview**: Support for images, videos, and documents
-- **Search**: Find files and folders quickly
-- **Progress Tracking**: Real-time upload progress
-- **Storage Management**: Track storage usage and limits
-- **Telegram Integration**: Optional notifications via Telegram bot
+> Honest limits: there is **no per-file size limit** — files stream in 1 GiB
+> chunks, each stored as its own document, so even multi-GB files work on a free
+> account (3.6 GB verified end-to-end). The only cap is the network's own
+> per-document one (~2 GB free, 4 GB Premium), which our chunks never approach.
+> No HCloud quota, ads, or account tier on top.
 
-## 🛠️ Tech Stack
+## How it works
 
-- **Frontend**: React 18, TypeScript, Vite
-- **Styling**: Tailwind CSS, ShadCN UI Components
-- **Backend**: Firebase (Auth, Firestore, Storage)
-- **State Management**: React Context API
-- **Routing**: React Router DOM
-- **File Handling**: React Dropzone
-- **Icons**: Lucide React
-- **Animations**: Framer Motion
+```
+ Web / Android / Windows app          your Telegram account
+┌──────────────────────┐   MTProto    ┌──────────────────────────────┐
+│ SharedWorker/native  │◄────────────►│ "HCloud Storage" channel     │
+│ MTProto client       │  (direct,    │  ├─ file parts (1 GiB each,  │
+│                      │   encrypted) │  │   sent as documents)      │
+│ index mirror (IDB)   │              │  ├─ oplog  (every mutation)  │
+│ range-serving SW     │              │  └─ snapshot + pinned marker │
+└──────────────────────┘              └──────────────────────────────┘
+```
 
-## 📦 Project Structure
+- **Identity = Telegram.** QR login (`auth.exportLoginToken`) or phone + code,
+  with 2FA computed locally via SRP. We never see a password.
+- **Storage = your channel.** Each file is split into 1 GiB parts, each posted
+  as a Telegram *document* (never as photo/video media, so Telegram cannot
+  re-encode the bytes). Parts are uploaded as 512 KiB chunks with a
+  resumable bitmap — a refresh resumes exactly where it stopped.
+- **Integrity.** SHA-256 per 1 MiB block, Merkle root per file; read-back is
+  verified byte-exact (a 2.5 GB file round-trips with a matching root).
+- **The index lives in Telegram too.** Every rename/move/trash is an op in an
+  append-only oplog in the same channel, with periodic snapshots. Clear your
+  browser data and the full file list — folders included — rebuilds from
+  Telegram alone.
+- **Streaming.** A service worker serves real `206 Partial Content` from
+  1 MiB-aligned `upload.getFile` reads, so video/audio seek instantly.
+  Formats a browser can't decode get an honest download button that says why.
+
+## Features
+
+- QR / phone + 2FA sign-in — no email, no password of ours
+- Resumable, verified uploads (multi-file, folder drop)
+- Folders with URL-addressable navigation, drag-move, multi-select, rename
+- Trash with undo window; restore; purge
+- In-browser preview: images, PDF, text, audio, video (MP4/WebM/MP3…)
+- Download to disk for anything (multi-GB, streamed, never held in memory)
+- Same files on every signed-in device (the oplog is the sync mechanism)
+- Strict CSP, `nosniff`, HST; secret scanner fails the build if a credential
+  ever reaches the bundle; no copyleft dependencies (CI licence gate)
+- PWA-installable; dev-only lab pages are build-time excluded from production
+
+## Quickstart
+
+Prerequisites: Node.js 24.x, npm, and a Telegram **app** credential
+(`api_id` + `api_hash`) — register one free at
+[my.telegram.org/apps](https://my.telegram.org/apps). Every third-party
+Telegram client ships its own; these are public app identifiers, not secrets.
+
+```bash
+git clone https://github.com/hariomgupta70427/Hcloud.git
+cd Hcloud
+npm ci
+cp .env.example .env   # then fill in TELEGRAM_API_ID / TELEGRAM_API_HASH
+npm run dev            # http://localhost:5173
+```
+
+Open the site, scan the QR with Telegram (or use phone + code), and a
+"HCloud Storage" channel appears in your account — that's your drive.
+
+## Commands
+
+```bash
+npm run dev              # dev server
+npm test                 # vitest — 500+ unit tests
+npm run typecheck        # tsc --noEmit
+npm run lint             # eslint
+npm run build            # typecheck + vite build + secret scan of dist/
+npm run check:licenses   # fails on GPL/AGPL dependencies
+npm run serve:csp        # serve dist/ under the production CSP locally
+```
+
+Native shells (Stage D/E):
+
+```bash
+npx cap sync android     # refresh android/ from dist/ (after npm run build)
+npm run tauri:dev        # Windows shell in dev (needs Rust + WebView2)
+npm run tauri:build      # bundle the NSIS installer from src-tauri/
+```
+
+Release automation: tag `android-v*` / `win-v*` (see
+`.github/workflows/android-release.yml`, `.github/workflows/windows-release.yml`).
+
+## Deployment (Vercel, free tier)
+
+Static SPA only — there are no server functions. Connect the repo to Vercel
+(build command `npm run build`, output `dist/`; `vercel.json` already carries
+the rewrites, security headers and CSP) and set two environment variables:
+`TELEGRAM_API_ID`, `TELEGRAM_API_HASH` (public app identifiers from
+my.telegram.org — see `docs/ARCHITECTURE-V3.md` §14 for why they are
+client-visible by design).
+
+Native builds: Android APK and Windows installers are published as signed
+assets on [GitHub Releases](https://github.com/hariomgupta70427/Hcloud/releases)
+(tag `android-v*` / `win-v*` — see the release workflows).
+
+## Security
+
+- No secret may carry a `VITE_` prefix (Vite inlines those into the public
+  bundle); `npm run build` fails if one appears. See `scripts/check-bundle-secrets.mjs`.
+- 2026-02 → 2026-08 incident: an old bot token was hardcoded in client code and
+  was exploited; it was rotated and the architecture was changed so no bot
+  token exists at all anymore. Full record: `docs/ARCHITECTURE-V3.md` §R8.
+- Report vulnerabilities privately via GitHub Security Advisories — see
+  [SECURITY.md](SECURITY.md).
+
+## Docs
+
+- `docs/ARCHITECTURE-V3.md` — the architecture source of truth (locked
+  decisions, invariants, measured limits, incident log). Read before changing
+  anything structural.
+- `docs/AUDIT-2026-11-06.md` — full repo audit. `docs/PLAN-2026-11-06.md` —
+  roadmap, system design, security pipeline, skills checklist.
+- `docs/SESSION-LOG.md` — milestone-by-milestone record of what shipped and
+  `docs/STORE-ANDROID.md` / `docs/STORE-WINDOWS.md` - store listing copy, data-safety answers, release pipeline per native platform.
+  how it was verified.
+
+## Project structure
 
 ```
 src/
-├── components/          # Reusable UI components
-│   ├── ui/             # ShadCN UI components
-│   ├── ProtectedRoute.tsx
-│   └── PublicRoute.tsx
-├── contexts/           # React Context providers
-│   ├── AuthContext.tsx
-│   ├── FileContext.tsx
-│   └── ThemeContext.tsx
-├── hooks/              # Custom React hooks
-│   └── use-toast.ts
-├── layouts/            # Page layouts
-│   └── DashboardLayout.tsx
-├── lib/                # Utility libraries
-│   ├── firebase.ts
-│   └── utils.ts
-├── pages/              # Application pages
-│   ├── DashboardPage.tsx
-│   ├── FilesPage.tsx
-│   └── LoginPage.tsx
-├── services/           # API services
-│   ├── fileService.ts
-│   ├── telegramService.ts
-│   └── userService.ts
-├── App.tsx             # Main application component
-├── main.tsx            # Application entry point
-├── index.css           # Global styles
-└── vite-env.d.ts       # TypeScript environment types
+├── pages/           SignInPage (+signInView), FilesPage (+filesView, uploadView), lab/ (dev only)
+├── lib/             mtprotoPort (SharedWorker client), storageChannel, streamBridge, rangeMath, …
+├── index/           FileIndex interface + TelegramFileIndex (oplog) + LocalFileIndex (mirror)
+├── services/        accountStorage (upload/read over MTProto), channelIndex, rebuildChannel
+├── workers/         mtprotoWorker.ts — the one MTProto client per browser
+public/hcloud-sw.js  range-serving service worker (plumbing only)
+scripts/             check-bundle-secrets.mjs, check-licenses.mjs, serve-with-production-csp.mjs
+.github/workflows/   CI: typecheck, tests, lint, build+secret scan, licence gate, npm audit
 ```
 
-## 🚀 Getting Started
+## Licence
 
-### Prerequisites
-
-- Node.js (v18 or higher)
-- npm or yarn
-- Firebase project with Authentication, Firestore, and Storage enabled
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd hcloud-rebuild
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Configure Firebase**
-   - Create a Firebase project at [Firebase Console](https://console.firebase.google.com)
-   - Enable Authentication (Email/Password and Google)
-   - Enable Firestore Database
-   - Enable Storage
-   - Copy your Firebase configuration
-
-4. **Set up environment variables**
-   ```bash
-   cp .env.example .env
-   ```
-
-   > **Anything prefixed `VITE_` is inlined into the client bundle by Vite and is
-   > readable by every visitor. Never give a secret a `VITE_` prefix.**
-   > `npm run build` runs `scripts/check-bundle-secrets.mjs`, which fails the build
-   > if a secret reaches `dist/`.
-
-   Edit `.env` and add your Firebase configuration. These are **not** prefixed —
-   `vite.config.ts` injects them via `define`. Firebase web config is public by
-   design (it is a set of identifiers, not credentials); security comes from
-   Firestore rules, not from hiding these values:
-   ```env
-   FIREBASE_API_KEY=your_api_key
-   FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
-   FIREBASE_PROJECT_ID=your_project_id
-   FIREBASE_STORAGE_BUCKET=your_project.firebasestorage.app
-   FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-   FIREBASE_APP_ID=your_app_id
-   ```
-
-5. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-6. **Open your browser**
-   Navigate to `http://localhost:5173`
-
-### Building for Production
-
-```bash
-npm run build
-```
-
-The built files will be in the `dist/` directory.
-
-### Preview Production Build
-
-```bash
-npm run preview
-```
-
-## 🔧 Configuration
-
-### Firebase Setup
-
-1. **Authentication**
-   - Enable Email/Password authentication
-   - Enable Google authentication (optional)
-   - Configure authorized domains
-
-2. **Firestore Database**
-   - Create a database in production mode
-   - Set up security rules (see `firestore.rules`)
-
-3. **Storage**
-   - Cloud Storage is **not** used. All file bytes live in Telegram; Firestore holds
-     only metadata. There is no `storage.rules`.
-
-### Telegram Integration
-
-Telegram is the storage backend, not an optional notification channel.
-
-1. Create a Telegram bot via [@BotFather](https://t.me/botfather)
-2. Get your bot token and the chat/channel ID
-3. Add them to `.env` **without** a `VITE_` prefix — these are server-only secrets,
-   read by the Vercel functions in `api/` and never sent to the browser:
-   ```env
-   TELEGRAM_BOT_TOKEN=your_bot_token
-   TELEGRAM_CHAT_ID=your_chat_id
-   ```
-
-   > A previous version of this file told you to use `VITE_TELEGRAM_BOT_TOKEN`, and
-   > `src/services/telegramService.ts` also carried the token as a hardcoded
-   > fallback. Both shipped the operator's bot token to every visitor. If you ever
-   > see a Telegram credential referenced from anything under `src/`, treat it as a
-   > live incident: revoke the token in @BotFather first, then fix the code.
-
-## 🎨 Customization
-
-### Themes
-
-The application supports light, dark, and system themes. You can customize the color scheme by editing the CSS variables in `src/index.css`.
-
-### UI Components
-
-All UI components are built with ShadCN UI and can be customized by editing the files in `src/components/ui/`.
-
-### File Types
-
-Supported file types and their icons can be customized in `src/lib/utils.ts` in the `getFileType` function.
-
-## 📱 Features Overview
-
-### Authentication
-- Email/password registration and login
-- Google OAuth integration
-- Password reset functionality
-- User profile management
-
-### File Management
-- Drag & drop file uploads
-- Multiple file selection
-- File and folder operations (create, delete, rename)
-- File search and filtering
-- Storage usage tracking
-
-### User Interface
-- Responsive design for all screen sizes
-- Dark/light/system theme support
-- Toast notifications
-- Loading states and progress indicators
-- Modern, clean design
-
-## 🔒 Security
-
-- Firebase Authentication for secure user management
-- Firestore security rules for data protection
-- Storage security rules for file access control
-- Client-side input validation
-- Secure file upload handling
-
-## 🚀 Deployment
-
-### Vercel (Recommended)
-
-1. Connect your repository to Vercel
-2. Add environment variables in Vercel dashboard
-3. Deploy automatically on push
-
-### Netlify
-
-1. Connect your repository to Netlify
-2. Set build command: `npm run build`
-3. Set publish directory: `dist`
-4. Add environment variables
-
-### Firebase Hosting
-
-1. Install Firebase CLI: `npm install -g firebase-tools`
-2. Login: `firebase login`
-3. Initialize: `firebase init hosting`
-4. Deploy: `firebase deploy`
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/new-feature`
-3. Commit changes: `git commit -am 'Add new feature'`
-4. Push to branch: `git push origin feature/new-feature`
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🆘 Support
-
-If you encounter any issues or have questions:
-
-1. Check the [Issues](../../issues) page
-2. Create a new issue with detailed information
-3. Include error messages and steps to reproduce
-
-## 🙏 Acknowledgments
-
-- [React](https://reactjs.org/) - UI library
-- [Firebase](https://firebase.google.com/) - Backend services
-- [Tailwind CSS](https://tailwindcss.com/) - Styling framework
-- [ShadCN UI](https://ui.shadcn.com/) - UI components
-- [Lucide](https://lucide.dev/) - Icons
-- [Vite](https://vitejs.dev/) - Build tool
-
----
-
-**HCloud** - Modern cloud storage made simple 🚀
+MIT. All dependencies are licence-gated to permissive ones (CI-enforced).

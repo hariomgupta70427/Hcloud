@@ -35,20 +35,19 @@ const DIST = process.argv[2] ?? 'dist';
 /**
  * MAY appear in the client bundle. Everything here is a public identifier, not a
  * credential.
+ *
+ * The six FIREBASE_* names, VITE_UPLOAD_SERVER_URL and VITE_API_BASE_URL were
+ * allow-listed here until the Firebase app and its relay were deleted. They are
+ * removed rather than left in place: an allow-list that names things the app no
+ * longer has stops describing the app, and the next reader cannot tell which
+ * entries are live from which are archaeology. Nothing references them now, so
+ * keeping them would only have widened the surface if either name came back.
+ *
+ * Currently empty on purpose. The only client-exposed values left are the two
+ * Stage 2 identifiers below, which are reported as notes rather than allow-listed
+ * — they are expected, not merely tolerated.
  */
-const CLIENT_ALLOWED = new Set([
-    // Firebase web config. Public by design — security comes from Firestore
-    // rules, never from hiding these. https://firebase.google.com/docs/projects/api-keys
-    'FIREBASE_API_KEY',
-    'FIREBASE_AUTH_DOMAIN',
-    'FIREBASE_PROJECT_ID',
-    'FIREBASE_STORAGE_BUCKET',
-    'FIREBASE_MESSAGING_SENDER_ID',
-    'FIREBASE_APP_ID',
-    // Relay origin. A hostname the browser must connect to; not a secret.
-    'VITE_UPLOAD_SERVER_URL',
-    'VITE_API_BASE_URL',
-]);
+const CLIENT_ALLOWED = new Set([]);
 
 /**
  * MUST NEVER appear in the client bundle. A hit here is a live incident.
@@ -109,6 +108,15 @@ const PATTERNS = [
 const SECRET_NAME_RE = /^VITE_.*(TOKEN|SECRET|PASSWORD|PASSWD|PRIVATE|CREDENTIAL|API_HASH|APIHASH)/i;
 
 const TEXT_EXT = /\.(js|mjs|cjs|css|html|json|map|txt|webmanifest)$/i;
+/**
+ * .wasm is scanned too (audit #9): mtcute ships WASM, and a secret baked into
+ * a .wasm blob is still a leak. Binary content is read as UTF-8 — invalid
+ * sequences become replacement characters, but the ASCII patterns this gate
+ * looks for survive. The loose bot-token SHAPE pattern is skipped for .wasm
+ * below: random binary noise can fake that shape, and a real token literal in
+ * a .wasm is caught by the exact-value and PEM checks instead.
+ */
+const WASM_EXT = /\.wasm$/i;
 
 function walk(dir) {
     const out = [];
@@ -116,7 +124,7 @@ function walk(dir) {
         const full = join(dir, entry);
         const st = statSync(full);
         if (st.isDirectory()) out.push(...walk(full));
-        else if (TEXT_EXT.test(entry)) out.push(full);
+        else if (TEXT_EXT.test(entry) || WASM_EXT.test(entry)) out.push(full);
     }
     return out;
 }
@@ -145,6 +153,7 @@ const files = walk(DIST);
 for (const file of files) {
     const rel = relative(process.cwd(), file);
     const content = readFileSync(file, 'utf8');
+    const isWasm = WASM_EXT.test(file);
 
     // 2. Forbidden values, matched exactly against the build environment.
     for (const name of CLIENT_FORBIDDEN) {
@@ -182,13 +191,33 @@ for (const file of files) {
     }
 
     // 5. Shape match, for literals with no env var behind them.
+    // Skipped for .wasm: the bot-token shape is loose enough that binary
+    // noise can fake it. Exact values (step 2) and the structured patterns
+    // still apply to .wasm.
     for (const { name, re } of PATTERNS) {
+        if (isWasm && name === 'Telegram bot token') continue;
         const matches = content.match(re);
         if (matches) {
             findings.push({
                 what: `${name} pattern found (starts "${String(matches[0]).slice(0, 12)}…")`,
                 where: rel,
                 fix: 'delete the literal and read it from server-only config',
+            });
+        }
+    }
+
+    // 6. A VITE_-prefixed secret-shaped NAME in the bundle is a defect even
+    // when the env check (step 1) passes: a name in the bundle means code
+    // reads it, or Vite inlined it. Unprefixed names (TELEGRAM_API_ID /
+    // TELEGRAM_API_HASH) are Stage 2 identifiers, not VITE_ names, and are
+    // covered by step 3 instead.
+    const viteNames = new Set(content.match(/\bVITE_[A-Z0-9_]+/g) ?? []);
+    for (const name of viteNames) {
+        if (SECRET_NAME_RE.test(name) && !CLIENT_ALLOWED.has(name)) {
+            findings.push({
+                what: `bundle references ${name}, a VITE_-prefixed name that reads like a secret`,
+                where: rel,
+                fix: `rename to ${name.replace(/^VITE_/, '')} so it stays server-only, or remove the reference`,
             });
         }
     }

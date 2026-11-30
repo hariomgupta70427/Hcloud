@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>HCloud — The Cloud Box (favicon, 16px)</title>
+  <!-- 16px cut: bigger lid bumps — the cloud edge must survive the downscale. -->
+  <rect width="48" height="48" rx="11" fill="#191612"/>
+  <g transform="translate(4.8,5.6) scale(0.8)">
+    <rect x="9" y="24" width="30" height="14" rx="2.5" fill="#FAF8F5"/>
+    <g fill="#22C55E">
+      <circle cx="16" cy="23" r="6"/><circle cx="24" cy="17.5" r="7.5"/><circle cx="32" cy="23" r="6"/>
+    </g>
+  </g>
+</svg>

@@ -6,6 +6,7 @@ import {
     hasPersistedAuthKey,
     isSessionRevoked,
     resetLocalSession,
+    cachedSelfId,
 } from '@/lib/mtprotoPort';
 import { resolveStorageChannel, CHANNEL_SCHEMA_VERSION } from '@/lib/storageChannel';
 
@@ -83,6 +84,11 @@ export default function AccountLabPage() {
     const [revoked, setRevoked] = useState<string | null>(null);
     const [copied, setCopied] = useState(false);
     const abortRef = useRef<AbortController | null>(null);
+    // QR token bookkeeping, so the log shows the refresh cycle rather than leaving a
+    // gap that reads like a token accepted after it expired.
+    const qrTokenSeq = useRef(0);
+    const qrScanned = useRef(false);
+    const qrExpiryTimer = useRef<number | null>(null);
 
     // ── 2FA state ──────────────────────────────────────────────────────────────
     // The plaintext password lives ONLY in `pwValue` while the user is typing, and
@@ -177,6 +183,12 @@ export default function AccountLabPage() {
         setPwVerifying(false);
         setPwValue('');
         pwResolve.current = null;
+        qrTokenSeq.current = 0;
+        qrScanned.current = false;
+        if (qrExpiryTimer.current !== null) {
+            clearTimeout(qrExpiryTimer.current);
+            qrExpiryTimer.current = null;
+        }
 
         try {
             // ── 1. SharedWorker ────────────────────────────────────────────────
@@ -194,13 +206,28 @@ export default function AccountLabPage() {
                 ? 'persisted auth key found in IndexedDB — this run will REUSE it, not perform a handshake'
                 : 'no persisted auth key — this run must perform a FRESH auth-key exchange');
 
-            const { port, tg } = getMtprotoClient();
-            set(0, { state: 'ok', detail: 'one client, shared across tabs' });
-            say('SharedWorker connected (hcloud-mtproto)');
-
             // ── 2 + 3. Auth key and transport ──────────────────────────────────
             set(1, { state: 'running' });
             set(2, { state: 'running' });
+
+            // Getting a client now includes connecting it and populating this tab's
+            // current-user cache, so the handshake happens HERE rather than inside the
+            // first RPC below. Both numbers are reported and the handshake is
+            // attributed to neither: which of the two carries it is an mtcute internal,
+            // and the gate's pass/fail signal is `hadKey`, not a duration.
+            const tReady = performance.now();
+            const { port, tg } = await getMtprotoClient();
+            const readyMs = Math.round(performance.now() - tReady);
+            set(0, { state: 'ok', detail: 'one client, shared across tabs' });
+            say(`SharedWorker client ready in ${readyMs} ms (hcloud-mtproto)`);
+
+            // Made visible because an empty cache is what made the first real upload
+            // fail with "User info is not cached yet" — see mtprotoPort.becomeReady().
+            const selfId = cachedSelfId();
+            say(selfId === null
+                ? 'current-user cache empty — expected before sign-in'
+                : `current-user cache populated on connect (id ${selfId}) — not left to the sign-in path`);
+
             say('calling help.getConfig');
             const t0 = performance.now();
             const config = await port.call({ _: 'help.getConfig' });
@@ -210,8 +237,8 @@ export default function AccountLabPage() {
             set(1, {
                 state: 'ok',
                 detail: hadKey
-                    ? `reused persisted auth key (${ms} ms — no handshake performed)`
-                    : `fresh auth-key exchange (${ms} ms)`,
+                    ? `reused persisted auth key — ready in ${readyMs} ms, first RPC ${ms} ms`
+                    : `fresh auth-key exchange — ready in ${readyMs} ms, first RPC ${ms} ms`,
             });
             // dcOptions count is a server-side detail Telegram may change at will.
             // Reported as corroboration only — never used to infer build or auth state.
@@ -266,11 +293,33 @@ export default function AccountLabPage() {
                     QRCode.toDataURL(url, { width: 288, margin: 2 })
                         .then(setQrDataUrl)
                         .catch(() => setQrDataUrl(null));
-                    say(`QR updated, expires ${expires.toISOString().slice(11, 19)}`);
+
+                    // Number each token and announce when one lapses unscanned.
+                    // Without this the log read "expires 13:46:15" then an acceptance
+                    // at 13:46:17, which looks like a token accepted after expiry —
+                    // when in fact a fresh token had been issued in between.
+                    const n = ++qrTokenSeq.current;
+                    const expiresAt = expires.getTime();
+                    say(`QR token #${n} issued, expires ${expires.toISOString().slice(11, 19)}`);
+
+                    if (qrExpiryTimer.current !== null) clearTimeout(qrExpiryTimer.current);
+                    qrExpiryTimer.current = window.setTimeout(() => {
+                        // Only report a lapse if this token is still the newest and
+                        // nothing has been accepted.
+                        if (qrTokenSeq.current === n && !qrScanned.current) {
+                            say(`QR token #${n} expired unscanned — requesting a new one`);
+                        }
+                    }, Math.max(0, expiresAt - Date.now()) + 250);
                 },
                 onQrScanned: () => {
                     // Drop the QR and say something immediately: there can be
                     // several seconds between scan and the next screen.
+                    qrScanned.current = true;
+                    if (qrExpiryTimer.current !== null) {
+                        clearTimeout(qrExpiryTimer.current);
+                        qrExpiryTimer.current = null;
+                    }
+                    say(`QR token #${qrTokenSeq.current} accepted by Telegram`);
                     setQrDataUrl(null);
                     setScanState('Scan accepted — completing sign-in…');
                     say('scan accepted — login token confirmed, completing sign-in');
@@ -328,7 +377,18 @@ export default function AccountLabPage() {
                 setChannel(null);
                 setQrDataUrl(null);
                 setPwOpen(false);
-                setSteps(INITIAL);
+                // Do NOT blank the steps. Resetting them to INITIAL made the exported
+                // transcript header show every step empty while its body showed the
+                // passes that actually happened. Mark the step that was running as
+                // failed and leave earlier passes intact, so the header is honest by
+                // construction rather than by snapshotting.
+                setSteps((prev) => {
+                    const i = prev.findIndex((st) => st.state === 'running');
+                    if (i === -1) return prev;
+                    return prev.map((st, idx) =>
+                        idx === i ? { ...st, state: 'fail', detail: msg } : st
+                    );
+                });
                 // Do NOT reload: the message must stay on screen.
                 await resetLocalSession({ reload: false });
                 return;
@@ -346,6 +406,10 @@ export default function AccountLabPage() {
             abortRef.current = null;
             pwResolve.current = null;
             setPwValue('');
+            if (qrExpiryTimer.current !== null) {
+                clearTimeout(qrExpiryTimer.current);
+                qrExpiryTimer.current = null;
+            }
             setBusy(false);
         }
     };

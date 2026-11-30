@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCloud — Logo options — 14, the webp vector, is live</title>
+<!--
+  HCloud logo options. FINAL STATE (27 Nov 2026, ~23:37 IST): Hariom ended
+  the logo rounds with "forget it, convert that file into svg and use that
+  as logo" and supplied Glossy_Gradient_Cloud_H_Logo.webp. 14 IS that file
+  redrawn as vectors (gradient cloud, white H, purple bolt, transparent bg)
+  and IS the live logo now — src/components/Brand.tsx + public/favicon.svg
+  (Batch 4F). 12/13 (round 4, Ink & Pine rebuilds of the same reference)
+  were superseded before being picked; 11 Chat Cloud was the live logo
+  before 14. Everything below 14 is comparison only.
+-->
+<style>
+  :root {
+    --paper: #FAF8F5;
+    --surface: #FFFDFB;
+    --ink: #191612;
+    --ink-soft: #57534E;
+    --border: #E7E2DB;
+    --pine: #166534;
+    --pine-bright: #22C55E;
+    --hc-ink: #191612;
+    --hc-accent-strong: #166534;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header.page { max-width: 960px; margin: 0 auto; padding: 40px 20px 8px; }
+  h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  header.page p { max-width: 62ch; margin: 10px 0 0; color: var(--ink-soft); }
+  header.page p strong { color: var(--ink); }
+  main { max-width: 960px; margin: 0 auto; padding: 20px 20px 48px; }
+  .option {
+    margin-top: 28px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 8px 28px rgba(25, 22, 18, 0.06);
+    overflow: hidden;
+  }
+  .option-head { padding: 20px 22px 0; }
+  .option-head h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .rationale { margin: 6px 0 0; color: var(--ink-soft); }
+  .rationale strong { color: var(--ink); }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 18px 22px 22px;
+  }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .cell { border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .cell h3 {
+    margin: 0 0 10px;
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  /* App-header mock */
+  .mock {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .mock .wordmark {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .mock nav { margin-left: auto; display: flex; gap: 14px; color: var(--ink-soft); font-size: 12px; }
+  .mock-dark {
+    --hc-ink: #F2EFE9;
+    --hc-accent-strong: #22C55E;
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #F2EFE9;
+  }
+  .mock-dark nav { color: #A8A29E; }
+  /* Size row */
+  .sizes { display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; }
+  .size { display: grid; justify-items: center; gap: 6px; }
+  .size span { color: var(--ink-soft); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .size .tile16 { border-radius: 4px; }
+  .size .tile32 { border-radius: 7px; }
+  .size .tile64 { border-radius: 14px; }
+  .files { margin: 0; color: var(--ink-soft); font-size: 12px; }
+  .files code {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: #F5F2EE;
+    color: var(--ink);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11.5px;
+  }
+  .files a { color: var(--pine); }
+  .round-div {
+    margin: 40px 0 0;
+    padding: 16px 22px;
+    border-radius: 14px;
+    background: var(--ink);
+    color: #F2EFE9;
+  }
+  .round-div h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .round-div p { margin: 4px 0 0; color: #A8A29E; font-size: 13px; }
+  .round-div.rejected { background: #F5F2EE; color: var(--ink-soft); border: 1px dashed var(--border); }
+  .round-div.rejected h2 { color: var(--ink); }
+  .current {
+    margin-top: 28px;
+    padding: 18px 22px;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    color: var(--ink-soft);
+  }
+  .current h2 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .current .row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 20px 40px; color: var(--ink-soft); font-size: 12px; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>HCloud logo — 14, your webp as a vector, is live</h1>
+  <p><strong>14 is live.</strong> You sent the webp and said to convert that file into an SVG
+  and use it as the logo — so 14 <em>is</em> your file, redrawn as vectors: the glossy
+  blue-to-purple gradient cloud, the bold white H, the purple bolt below it, white background
+  removed. Nothing is clipped (the bolt tip sits inside the viewBox) and it was checked at
+  16, 32 and 48&nbsp;px. The rounds below it are history now — 12 and 13 were Ink &amp; Pine
+  rebuilds of the same reference, superseded before they were picked.</p>
+  <p>What the research taught us this time: a mark sticks when one simple shape carries the
+  whole idea — the Nike swoosh&rsquo;s direction <em>is</em> its outline, the Dropbox box&rsquo;s negative
+  space <em>is</em> its construction, the Apple bite <em>is</em> the shape. The rejected rounds
+  are kept below for comparison.</p>
+</header>
+
+<main>
+
+  <div class="round-div">
+    <h2>14 — LIVE: your webp, as a vector</h2>
+    <p>The live logo since 27 Nov 2026 (~23:37 IST), by your direct instruction. Gradient
+    stops sampled from your file; geometry traced from it with pixel scans; transparent
+    background. Files: <code>logo-options/14-webp-vector/logo.svg</code> (+
+    <code>favicon-32.svg</code> / <code>favicon-16.svg</code> cuts).</p>
+  </div>
+
+  <section class="option">
+    <div class="row" style="display:flex;align-items:center;gap:12px">
+<svg width="68" height="57" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none">
+  <title>HCloud — Glossy Gradient Cloud H</title>
+    <defs>
+    <linearGradient id="hc-cloud" x1="0.15" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#41BCFE"/>
+      <stop offset="0.32" stop-color="#0085FD"/>
+      <stop offset="0.6" stop-color="#0B4BE8"/>
+      <stop offset="1" stop-color="#0D1DC8"/>
+    </linearGradient>
+    <radialGradient id="hc-violet" cx="0.95" cy="0.6" r="0.62">
+      <stop offset="0" stop-color="#6A3DF8" stop-opacity="0.9"/>
+      <stop offset="0.55" stop-color="#5A2DFC" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#5A2DFC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hc-sheen" cx="0.52" cy="0.06" r="0.55">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hc-bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A1CBE"/>
+      <stop offset="0.55" stop-color="#6920E2"/>
+      <stop offset="1" stop-color="#7E22E8"/>
+    </linearGradient>
+    <clipPath id="hc-cloud-clip">
+      <path d="M 60 2 C 70 2, 78 3.5, 83 7 C 88 10.5, 92 15, 95 20 C 97 23, 98 25, 97 27 C 95 29, 90 28, 87 29.5 C 88 31, 94 31, 100 33 C 107 35, 112 39, 114.5 44 C 117 49, 117.8 53, 117.5 57 C 117 63, 115 68, 110.5 71 C 107 73.5, 104 74, 100 74 L 20 74 C 15 74, 11 72.5, 8.5 69 C 5.5 65.5, 3.5 61, 2.8 56 C 2 51, 2.5 45, 5 40 C 7.5 35.5, 12 32.5, 17 31.5 C 21 30.5, 25 29.5, 27.5 28 C 29 26.5, 30 24.5, 31 22 C 32.5 18.5, 35 15, 38.5 12 C 41 9, 45 5.5, 49.5 4 C 53 3, 56.5 2, 60 2 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M 60 2 C 70 2, 78 3.5, 83 7 C 88 10.5, 92 15, 95 20 C 97 23, 98 25, 97 27 C 95 29, 90 28, 87 29.5 C 88 31, 94 31, 100 33 C 107 35, 112 39, 114.5 44 C 117 49, 117.8 53, 117.5 57 C 117 63, 115 68, 110.5 71 C 107 73.5, 104 74, 100 74 L 20 74 C 15 74, 11 72.5, 8.5 69 C 5.5 65.5, 3.5 61, 2.8 56 C 2 51, 2.5 45, 5 40 C 7.5 35.5, 12 32.5, 17 31.5 C 21 30.5, 25 29.5, 27.5 28 C 29 26.5, 30 24.5, 31 22 C 32.5 18.5, 35 15, 38.5 12 C 41 9, 45 5.5, 49.5 4 C 53 3, 56.5 2, 60 2 Z" fill="url(#hc-cloud)"/>
+  <path d="M 60 2 C 70 2, 78 3.5, 83 7 C 88 10.5, 92 15, 95 20 C 97 23, 98 25, 97 27 C 95 29, 90 28, 87 29.5 C 88 31, 94 31, 100 33 C 107 35, 112 39, 114.5 44 C 117 49, 117.8 53, 117.5 57 C 117 63, 115 68, 110.5 71 C 107 73.5, 104 74, 100 74 L 20 74 C 15 74, 11 72.5, 8.5 69 C 5.5 65.5, 3.5 61, 2.8 56 C 2 51, 2.5 45, 5 40 C 7.5 35.5, 12 32.5, 17 31.5 C 21 30.5, 25 29.5, 27.5 28 C 29 26.5, 30 24.5, 31 22 C 32.5 18.5, 35 15, 38.5 12 C 41 9, 45 5.5, 49.5 4 C 53 3, 56.5 2, 60 2 Z" fill="url(#hc-violet)"/>
+  <path d="M 60 2 C 70 2, 78 3.5, 83 7 C 88 10.5, 92 15, 95 20 C 97 23, 98 25, 97 27 C 95 29, 90 28, 87 29.5 C 88 31, 94 31, 100 33 C 107 35, 112 39, 114.5 44 C 117 49, 117.8 53, 117.5 57 C 117 63, 115 68, 110.5 71 C 107 73.5, 104 74, 100 74 L 20 74 C 15 74, 11 72.5, 8.5 69 C 5.5 65.5, 3.5 61, 2.8 56 C 2 51, 2.5 45, 5 40 C 7.5 35.5, 12 32.5, 17 31.5 C 21 30.5, 25 29.5, 27.5 28 C 29 26.5, 30 24.5, 31 22 C 32.5 18.5, 35 15, 38.5 12 C 41 9, 45 5.5, 49.5 4 C 53 3, 56.5 2, 60 2 Z" fill="url(#hc-sheen)"/>
+  <ellipse cx="58" cy="12" rx="32" ry="11" fill="#FFFFFF" opacity="0.16" clip-path="url(#hc-cloud-clip)"/>
+  <path d="M 63.3 57.3 C 48 61, 38.5 67.5, 34.5 74.7 C 30.5 80.5, 26.5 88, 22.7 95.6 C 30 87, 40 80, 47.5 74.7 C 54 68.5, 60.5 62, 63.3 57.3 Z" fill="url(#hc-bolt)"/>
+  <path d="M 57 24.4 L 55 32.3 L 53.5 35.3 L 51.8 38.4 L 50.3 41.4 L 49.1 43.7 L 73.1 43.7 L 75.9 38.4 L 79.4 32.3 L 87 30 L 94.7 32.3 L 92.3 35.3 L 90.7 38.4 L 89.1 41.4 L 87.7 43.7 L 82.8 53.5 L 79.4 59.6 L 76.8 62.6 L 73 65.7 L 67.1 68.7 L 54.2 72.4 L 56.4 65.7 L 59.8 62.6 L 63.3 59.6 L 66.8 56.5 L 68.4 53.5 L 43.9 53.5 L 43.8 56.5 L 42.1 59.6 L 41.2 56.5 L 40.6 53.5 L 38 47.5 L 36 44.4 L 38.5 41.4 L 41 38.4 L 43.9 35.3 L 47.1 32.3 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5" stroke-linejoin="round"/>
+</svg>
+
+      <span style="font-family: Georgia, 'Times New Roman', serif; font-size: 16px; font-weight: 600;">HCloud</span>
+    </div>
+  </section>
+  <div class="round-div">
+    <h2>Round 4 — the Hidden H, rebuilt from your reference</h2>
+    <p>Two candidates, refined (v2): a smaller H drawn as smooth round-capped strokes —
+    upright, no italic slant, no cut look, no bolt. 12 is the faithful rebuild: the H carved
+    out of the cloud in negative space. 13 is the close variant: the same smaller, smoother H
+    filled in pine on a tighter cloud. The purple-blue gradient is gone — Ink &amp; Pine only.</p>
+  </div>
+
+  <!-- ── 12 · The Hidden H ──────────────────────────────────────────── -->
+  <section class="option">
+    <div class="option-head">
+      <h2>12 — The Hidden H</h2>
+      <p class="rationale"><strong>A solid ink cloud with a smaller H carved out of it in true negative space — drawn as smooth round-capped strokes, upright, so the negative space reads as a letterform counter the cloud was formed around, not a hole cut into it. No bolt; the mark is pure ink.</strong>
+      At a glance a cloud; on a second look the H. In pure black at 16&nbsp;px the H still reads:
+      two pillars and a crossbar, never a plain cloud (re-checked on the refined v2).</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>In the app header — light</h3>
+        <div class="mock">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><mask id="hc12-a"><rect width="48" height="48" fill="#fff"/><path d="M20.6 15.5V27.5M27.4 15.5V27.5M20.6 21.5H27.4" fill="none" stroke="#000" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><g fill="var(--hc-ink, #191612)" mask="url(#hc12-a)"><circle cx="24" cy="20" r="11"/><circle cx="14" cy="27" r="7"/><circle cx="34" cy="27" r="6.5"/><rect x="8" y="27" width="32" height="9" rx="4"/></g></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>In the app header — dark</h3>
+        <div class="mock mock-dark">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><mask id="hc12-b"><rect width="48" height="48" fill="#fff"/><path d="M20.6 15.5V27.5M27.4 15.5V27.5M20.6 21.5H27.4" fill="none" stroke="#000" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><g fill="var(--hc-ink, #191612)" mask="url(#hc12-b)"><circle cx="24" cy="20" r="11"/><circle cx="14" cy="27" r="7"/><circle cx="34" cy="27" r="6.5"/><rect x="8" y="27" width="32" height="9" rx="4"/></g></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>At favicon size &amp; as an app icon</h3>
+        <div class="sizes">
+          <div class="size"><img class="tile16" src="logo-options/12-hidden-h/favicon-16.svg" width="16" height="16" alt="The Hidden H at 16 pixels"><span>16 px</span></div>
+          <div class="size"><img class="tile32" src="logo-options/12-hidden-h/favicon-32.svg" width="32" height="32" alt="The Hidden H at 32 pixels"><span>32 px</span></div>
+          <div class="size"><img class="tile64" src="logo-options/12-hidden-h/favicon-32.svg" width="64" height="64" alt="The Hidden H as an app icon"><span>app icon</span></div>
+          <div class="size"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><mask id="hc12-c"><rect width="48" height="48" fill="#fff"/><path d="M20.6 15.5V27.5M27.4 15.5V27.5M20.6 21.5H27.4" fill="none" stroke="#000" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><g fill="var(--hc-ink, #191612)" mask="url(#hc12-c)"><circle cx="24" cy="20" r="11"/><circle cx="14" cy="27" r="7"/><circle cx="34" cy="27" r="6.5"/><rect x="8" y="27" width="32" height="9" rx="4"/></g></svg><span>mark, 48 px</span></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Files</h3>
+        <p class="files"><a href="logo-options/12-hidden-h/logo.svg"><code>logo-options/12-hidden-h/logo.svg</code></a><br>
+        <a href="logo-options/12-hidden-h/favicon-32.svg"><code>favicon-32.svg</code></a> ·
+        <a href="logo-options/12-hidden-h/favicon-16.svg"><code>favicon-16.svg</code></a> (16 px cut: pillars spread wider so the H stays open; no bolt)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 13 · The Hidden H, pine H ──────────────────────────────────── -->
+  <section class="option">
+    <div class="option-head">
+      <h2>13 — The Hidden H, pine H</h2>
+      <p class="rationale"><strong>The same cloud-with-H, but the H is filled pine sitting on the ink cloud instead of carved out, and the cloud is tighter. Refined the same way as 12: smaller, smooth round-capped strokes, upright, no bolt.</strong>
+      The H reads louder at small sizes. Honest trade-off: the second reading is colour-dependent —
+      in pure black at 16&nbsp;px the mark becomes a solid cloud and the H disappears.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>In the app header — light</h3>
+        <div class="mock">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="var(--hc-ink, #191612)"><circle cx="24" cy="20" r="10"/><circle cx="15" cy="27" r="6.5"/><circle cx="33" cy="27" r="6"/><rect x="9" y="27" width="30" height="8" rx="3.5"/></g><path d="M20.6 15.5V27.5M27.4 15.5V27.5M20.6 21.5H27.4" fill="none" stroke="var(--hc-accent-strong, #166534)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>In the app header — dark</h3>
+        <div class="mock mock-dark">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="var(--hc-ink, #191612)"><circle cx="24" cy="20" r="10"/><circle cx="15" cy="27" r="6.5"/><circle cx="33" cy="27" r="6"/><rect x="9" y="27" width="30" height="8" rx="3.5"/></g><path d="M20.6 15.5V27.5M27.4 15.5V27.5M20.6 21.5H27.4" fill="none" stroke="var(--hc-accent-strong, #166534)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>At favicon size &amp; as an app icon</h3>
+        <div class="sizes">
+          <div class="size"><img class="tile16" src="logo-options/13-hidden-h-alt/favicon-16.svg" width="16" height="16" alt="The Hidden H, pine H, at 16 pixels"><span>16 px</span></div>
+          <div class="size"><img class="tile32" src="logo-options/13-hidden-h-alt/favicon-32.svg" width="32" height="32" alt="The Hidden H, pine H, at 32 pixels"><span>32 px</span></div>
+          <div class="size"><img class="tile64" src="logo-options/13-hidden-h-alt/favicon-32.svg" width="64" height="64" alt="The Hidden H, pine H, as an app icon"><span>app icon</span></div>
+          <div class="size"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="var(--hc-ink, #191612)"><circle cx="24" cy="20" r="10"/><circle cx="15" cy="27" r="6.5"/><circle cx="33" cy="27" r="6"/><rect x="9" y="27" width="30" height="8" rx="3.5"/></g><path d="M20.6 15.5V27.5M27.4 15.5V27.5M20.6 21.5H27.4" fill="none" stroke="var(--hc-accent-strong, #166534)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>mark, 48 px</span></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Files</h3>
+        <p class="files"><a href="logo-options/13-hidden-h-alt/logo.svg"><code>logo-options/13-hidden-h-alt/logo.svg</code></a><br>
+        <a href="logo-options/13-hidden-h-alt/favicon-32.svg"><code>favicon-32.svg</code></a> ·
+        <a href="logo-options/13-hidden-h-alt/favicon-16.svg"><code>favicon-16.svg</code></a> (16 px cut: pillars spread wider so the H stays open; no bolt)</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="round-div">
+    <h2>Round 3 — three new directions</h2>
+    <p>One shape each, with the second reading built into the silhouette — not painted on it.
+    Every mark was rendered in pure black at 16&nbsp;px and checked: each one is still
+    recognisable and distinct from a generic cloud at that size.</p>
+  </div>
+
+  <!-- ── 09 · The Upward Cloud ──────────────────────────────────────── -->
+  <section class="option">
+    <div class="option-head">
+      <h2>09 — The Upward Cloud</h2>
+      <p class="rationale"><strong>A cloud whose whole silhouette is an upward arrow — a pointed pine peak, low shoulders, flat base.</strong>
+      At a glance an arrow going up; on a second look a cloud. Direction is the outline
+      (the Nike lesson): upload and cloud in one shape, not two. In pure black at 16&nbsp;px it is
+      still an arrow, never a plain cloud.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>In the app header — light</h3>
+        <div class="mock">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="var(--hc-ink, #191612)"><circle cx="15.5" cy="27" r="5"/><circle cx="32.5" cy="27" r="5"/><rect x="9" y="28" width="30" height="10" rx="3"/></g><path d="M16.5 28 C16.5 16 20 10 24 7 C28 10 31.5 16 31.5 28 Z" fill="var(--hc-accent-strong, #166534)"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>In the app header — dark</h3>
+        <div class="mock mock-dark">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="var(--hc-ink, #191612)"><circle cx="15.5" cy="27" r="5"/><circle cx="32.5" cy="27" r="5"/><rect x="9" y="28" width="30" height="10" rx="3"/></g><path d="M16.5 28 C16.5 16 20 10 24 7 C28 10 31.5 16 31.5 28 Z" fill="var(--hc-accent-strong, #166534)"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>At favicon size &amp; as an app icon</h3>
+        <div class="sizes">
+          <div class="size"><img class="tile16" src="logo-options/09-upward-cloud/favicon-16.svg" width="16" height="16" alt="The Upward Cloud at 16 pixels"><span>16 px</span></div>
+          <div class="size"><img class="tile32" src="logo-options/09-upward-cloud/favicon-32.svg" width="32" height="32" alt="The Upward Cloud at 32 pixels"><span>32 px</span></div>
+          <div class="size"><img class="tile64" src="logo-options/09-upward-cloud/favicon-32.svg" width="64" height="64" alt="The Upward Cloud as an app icon"><span>app icon</span></div>
+          <div class="size"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="var(--hc-ink, #191612)"><circle cx="15.5" cy="27" r="5"/><circle cx="32.5" cy="27" r="5"/><rect x="9" y="28" width="30" height="10" rx="3"/></g><path d="M16.5 28 C16.5 16 20 10 24 7 C28 10 31.5 16 31.5 28 Z" fill="var(--hc-accent-strong, #166534)"/></svg><span>mark, 48 px</span></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Files</h3>
+        <p class="files"><a href="logo-options/09-upward-cloud/logo.svg"><code>logo-options/09-upward-cloud/logo.svg</code></a><br>
+        <a href="logo-options/09-upward-cloud/favicon-32.svg"><code>favicon-32.svg</code></a> ·
+        <a href="logo-options/09-upward-cloud/favicon-16.svg"><code>favicon-16.svg</code></a> (wider, taller peak)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 10 · The Cloud Box ─────────────────────────────────────────── -->
+  <section class="option">
+    <div class="option-head">
+      <h2>10 — The Cloud Box</h2>
+      <p class="rationale"><strong>A storage box whose lid <em>is</em> a cloud — straight sides, flat bottom, cloud bumps for a top edge.</strong>
+      At a glance a container you can own (the Dropbox lesson); on a second look the box&rsquo;s
+      top edge is a cloud. The cloud is not added to a box — it is the lid. In pure black at
+      16&nbsp;px it is still a box with a cloud lid, never a plain cloud.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>In the app header — light</h3>
+        <div class="mock">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="9" y="24" width="30" height="14" rx="2.5" fill="var(--hc-ink, #191612)"/><g fill="var(--hc-accent-strong, #166534)"><circle cx="16" cy="23" r="5.5"/><circle cx="24" cy="18" r="7"/><circle cx="32" cy="23" r="5.5"/></g></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>In the app header — dark</h3>
+        <div class="mock mock-dark">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="9" y="24" width="30" height="14" rx="2.5" fill="var(--hc-ink, #191612)"/><g fill="var(--hc-accent-strong, #166534)"><circle cx="16" cy="23" r="5.5"/><circle cx="24" cy="18" r="7"/><circle cx="32" cy="23" r="5.5"/></g></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>At favicon size &amp; as an app icon</h3>
+        <div class="sizes">
+          <div class="size"><img class="tile16" src="logo-options/10-cloud-box/favicon-16.svg" width="16" height="16" alt="The Cloud Box at 16 pixels"><span>16 px</span></div>
+          <div class="size"><img class="tile32" src="logo-options/10-cloud-box/favicon-32.svg" width="32" height="32" alt="The Cloud Box at 32 pixels"><span>32 px</span></div>
+          <div class="size"><img class="tile64" src="logo-options/10-cloud-box/favicon-32.svg" width="64" height="64" alt="The Cloud Box as an app icon"><span>app icon</span></div>
+          <div class="size"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="9" y="24" width="30" height="14" rx="2.5" fill="var(--hc-ink, #191612)"/><g fill="var(--hc-accent-strong, #166534)"><circle cx="16" cy="23" r="5.5"/><circle cx="24" cy="18" r="7"/><circle cx="32" cy="23" r="5.5"/></g></svg><span>mark, 48 px</span></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Files</h3>
+        <p class="files"><a href="logo-options/10-cloud-box/logo.svg"><code>logo-options/10-cloud-box/logo.svg</code></a><br>
+        <a href="logo-options/10-cloud-box/favicon-32.svg"><code>favicon-32.svg</code></a> ·
+        <a href="logo-options/10-cloud-box/favicon-16.svg"><code>favicon-16.svg</code></a> (bigger lid bumps)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 11 · The Chat Cloud ────────────────────────────────────────── -->
+  <section class="option">
+    <div class="option-head">
+      <h2>11 — The Chat Cloud</h2>
+      <p class="rationale"><strong>A cloud with a message tail — the cloud <em>is</em> a Telegram chat bubble.</strong>
+      True to how HCloud actually works: your files live in a Telegram chat. At a glance a
+      cloud; on a second look a chat bubble — and no other cloud product can claim that
+      reading. The pine tail is the tell. In pure black at 16&nbsp;px the tail still reads.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>In the app header — light</h3>
+        <div class="mock">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="var(--hc-ink, #191612)"><circle cx="16" cy="24" r="8"/><circle cx="25" cy="18" r="9"/><circle cx="33" cy="25" r="7"/><rect x="8" y="24" width="32" height="11" rx="4"/></g><polygon points="12,34 7,44 20,35" fill="var(--hc-accent-strong, #166534)"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>In the app header — dark</h3>
+        <div class="mock mock-dark">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="var(--hc-ink, #191612)"><circle cx="16" cy="24" r="8"/><circle cx="25" cy="18" r="9"/><circle cx="33" cy="25" r="7"/><rect x="8" y="24" width="32" height="11" rx="4"/></g><polygon points="12,34 7,44 20,35" fill="var(--hc-accent-strong, #166534)"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>At favicon size &amp; as an app icon</h3>
+        <div class="sizes">
+          <div class="size"><img class="tile16" src="logo-options/11-chat-cloud/favicon-16.svg" width="16" height="16" alt="The Chat Cloud at 16 pixels"><span>16 px</span></div>
+          <div class="size"><img class="tile32" src="logo-options/11-chat-cloud/favicon-32.svg" width="32" height="32" alt="The Chat Cloud at 32 pixels"><span>32 px</span></div>
+          <div class="size"><img class="tile64" src="logo-options/11-chat-cloud/favicon-32.svg" width="64" height="64" alt="The Chat Cloud as an app icon"><span>app icon</span></div>
+          <div class="size"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="var(--hc-ink, #191612)"><circle cx="16" cy="24" r="8"/><circle cx="25" cy="18" r="9"/><circle cx="33" cy="25" r="7"/><rect x="8" y="24" width="32" height="11" rx="4"/></g><polygon points="12,34 7,44 20,35" fill="var(--hc-accent-strong, #166534)"/></svg><span>mark, 48 px</span></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Files</h3>
+        <p class="files"><a href="logo-options/11-chat-cloud/logo.svg"><code>logo-options/11-chat-cloud/logo.svg</code></a><br>
+        <a href="logo-options/11-chat-cloud/favicon-32.svg"><code>favicon-32.svg</code></a> ·
+        <a href="logo-options/11-chat-cloud/favicon-16.svg"><code>favicon-16.svg</code></a> (bigger tail)</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="round-div rejected">
+    <h2>Round 2 — rejected</h2>
+    <p>All four were rejected: solid and well-made, but each one was &ldquo;a cloud with something
+    done to it&rdquo; — in pure black, a generic cloud, disc, or H. Kept here only for comparison —
+    do not pick these.</p>
+  </div>
+
+  <!-- ── 05 · The Strata Cloud ──────────────────────────────────────── -->
+  <section class="option">
+    <div class="option-head">
+      <h2>05 — The Strata Cloud</h2>
+      <p class="rationale"><strong>A solid cloud sliced into three horizontal strata; the bottom stratum is pine.</strong>
+      The cloud says &ldquo;cloud&rdquo;, the layers say &ldquo;storage&rdquo; — files stacked, a foundation.
+      The gaps between strata are true transparency, and the pine base is the one colour moment.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>In the app header — light</h3>
+        <div class="mock">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><clipPath id="hc5-a"><rect x="4" y="8" width="40" height="11.5"/></clipPath><clipPath id="hc5-b"><rect x="4" y="21" width="40" height="7.5"/></clipPath><clipPath id="hc5-c"><rect x="4" y="30" width="40" height="8"/></clipPath></defs><g clip-path="url(#hc5-a)" fill="var(--hc-ink, #191612)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g><g clip-path="url(#hc5-b)" fill="var(--hc-ink, #191612)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g><g clip-path="url(#hc5-c)" fill="var(--hc-accent-strong, #166534)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>In the app header — dark</h3>
+        <div class="mock mock-dark">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><clipPath id="hc5-a"><rect x="4" y="8" width="40" height="11.5"/></clipPath><clipPath id="hc5-b"><rect x="4" y="21" width="40" height="7.5"/></clipPath><clipPath id="hc5-c"><rect x="4" y="30" width="40" height="8"/></clipPath></defs><g clip-path="url(#hc5-a)" fill="var(--hc-ink, #191612)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g><g clip-path="url(#hc5-b)" fill="var(--hc-ink, #191612)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g><g clip-path="url(#hc5-c)" fill="var(--hc-accent-strong, #166534)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>At favicon size &amp; as an app icon</h3>
+        <div class="sizes">
+          <div class="size"><img class="tile16" src="logo-options/05-strata-cloud/favicon-16.svg" width="16" height="16" alt="The Strata Cloud at 16 pixels"><span>16 px</span></div>
+          <div class="size"><img class="tile32" src="logo-options/05-strata-cloud/favicon-32.svg" width="32" height="32" alt="The Strata Cloud at 32 pixels"><span>32 px</span></div>
+          <div class="size"><img class="tile64" src="logo-options/05-strata-cloud/favicon-32.svg" width="64" height="64" alt="The Strata Cloud as an app icon"><span>app icon</span></div>
+          <div class="size"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><clipPath id="hc5-a"><rect x="4" y="8" width="40" height="11.5"/></clipPath><clipPath id="hc5-b"><rect x="4" y="21" width="40" height="7.5"/></clipPath><clipPath id="hc5-c"><rect x="4" y="30" width="40" height="8"/></clipPath></defs><g clip-path="url(#hc5-a)" fill="var(--hc-ink, #191612)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g><g clip-path="url(#hc5-b)" fill="var(--hc-ink, #191612)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g><g clip-path="url(#hc5-c)" fill="var(--hc-accent-strong, #166534)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g></svg><span>mark, 48 px</span></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Files</h3>
+        <p class="files"><a href="logo-options/05-strata-cloud/logo.svg"><code>logo-options/05-strata-cloud/logo.svg</code></a><br>
+        <a href="logo-options/05-strata-cloud/favicon-32.svg"><code>favicon-32.svg</code></a> ·
+        <a href="logo-options/05-strata-cloud/favicon-16.svg"><code>favicon-16.svg</code></a> (two strata only)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 06 · The Cloud H ───────────────────────────────────────────── -->
+  <section class="option">
+    <div class="option-head">
+      <h2>06 — The Cloud H</h2>
+      <p class="rationale"><strong>Two heavy rounded pillars; the crossbar is a solid pine cloud, not a bar.</strong>
+      The initial and the cloud are the same mark — read it either way. The heaviest, most
+      geometric of the four; the only one that works with no cloud silhouette at all.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>In the app header — light</h3>
+        <div class="mock">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="8" y="10" width="7" height="28" rx="3.5" fill="var(--hc-ink, #191612)"/><rect x="33" y="10" width="7" height="28" rx="3.5" fill="var(--hc-ink, #191612)"/><g fill="var(--hc-accent-strong, #166534)"><circle cx="19.5" cy="26" r="4.5"/><circle cx="24" cy="20.5" r="6.5"/><circle cx="28.5" cy="26" r="4.5"/><rect x="15" y="26" width="18" height="4.5" rx="2.25"/></g></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>In the app header — dark</h3>
+        <div class="mock mock-dark">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="8" y="10" width="7" height="28" rx="3.5" fill="var(--hc-ink, #191612)"/><rect x="33" y="10" width="7" height="28" rx="3.5" fill="var(--hc-ink, #191612)"/><g fill="var(--hc-accent-strong, #166534)"><circle cx="19.5" cy="26" r="4.5"/><circle cx="24" cy="20.5" r="6.5"/><circle cx="28.5" cy="26" r="4.5"/><rect x="15" y="26" width="18" height="4.5" rx="2.25"/></g></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>At favicon size &amp; as an app icon</h3>
+        <div class="sizes">
+          <div class="size"><img class="tile16" src="logo-options/06-cloud-h/favicon-16.svg" width="16" height="16" alt="The Cloud H at 16 pixels"><span>16 px</span></div>
+          <div class="size"><img class="tile32" src="logo-options/06-cloud-h/favicon-32.svg" width="32" height="32" alt="The Cloud H at 32 pixels"><span>32 px</span></div>
+          <div class="size"><img class="tile64" src="logo-options/06-cloud-h/favicon-32.svg" width="64" height="64" alt="The Cloud H as an app icon"><span>app icon</span></div>
+          <div class="size"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="8" y="10" width="7" height="28" rx="3.5" fill="var(--hc-ink, #191612)"/><rect x="33" y="10" width="7" height="28" rx="3.5" fill="var(--hc-ink, #191612)"/><g fill="var(--hc-accent-strong, #166534)"><circle cx="19.5" cy="26" r="4.5"/><circle cx="24" cy="20.5" r="6.5"/><circle cx="28.5" cy="26" r="4.5"/><rect x="15" y="26" width="18" height="4.5" rx="2.25"/></g></svg><span>mark, 48 px</span></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Files</h3>
+        <p class="files"><a href="logo-options/06-cloud-h/logo.svg"><code>logo-options/06-cloud-h/logo.svg</code></a><br>
+        <a href="logo-options/06-cloud-h/favicon-32.svg"><code>favicon-32.svg</code></a> ·
+        <a href="logo-options/06-cloud-h/favicon-16.svg"><code>favicon-16.svg</code></a> (heavier pillars, bigger bumps)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 07 · The Deep Roundel ──────────────────────────────────────── -->
+  <section class="option">
+    <div class="option-head">
+      <h2>07 — The Deep Roundel</h2>
+      <p class="rationale"><strong>An ink disc with the cloud carved out of it in negative space; a pine core sits inside the cloud.</strong>
+      Depth you can feel — a vault, not a pictogram. Built to be an app icon first; the disc
+      is the shape your eye keeps.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>In the app header — light</h3>
+        <div class="mock">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><mask id="hc7-hole"><rect width="48" height="48" fill="#fff"/><g fill="#000" transform="translate(6,7.5) scale(0.75)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g></mask></defs><circle cx="24" cy="24" r="18" fill="var(--hc-ink, #191612)" mask="url(#hc7-hole)"/><circle cx="24" cy="28" r="3" fill="var(--hc-accent-strong, #166534)"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>In the app header — dark</h3>
+        <div class="mock mock-dark">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><mask id="hc7-hole"><rect width="48" height="48" fill="#fff"/><g fill="#000" transform="translate(6,7.5) scale(0.75)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g></mask></defs><circle cx="24" cy="24" r="18" fill="var(--hc-ink, #191612)" mask="url(#hc7-hole)"/><circle cx="24" cy="28" r="3" fill="var(--hc-accent-strong, #166534)"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>At favicon size &amp; as an app icon</h3>
+        <div class="sizes">
+          <div class="size"><img class="tile16" src="logo-options/07-deep-roundel/favicon-16.svg" width="16" height="16" alt="The Deep Roundel at 16 pixels"><span>16 px</span></div>
+          <div class="size"><img class="tile32" src="logo-options/07-deep-roundel/favicon-32.svg" width="32" height="32" alt="The Deep Roundel at 32 pixels"><span>32 px</span></div>
+          <div class="size"><img class="tile64" src="logo-options/07-deep-roundel/favicon-32.svg" width="64" height="64" alt="The Deep Roundel as an app icon"><span>app icon</span></div>
+          <div class="size"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><mask id="hc7-hole"><rect width="48" height="48" fill="#fff"/><g fill="#000" transform="translate(6,7.5) scale(0.75)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g></mask></defs><circle cx="24" cy="24" r="18" fill="var(--hc-ink, #191612)" mask="url(#hc7-hole)"/><circle cx="24" cy="28" r="3" fill="var(--hc-accent-strong, #166534)"/></svg><span>mark, 48 px</span></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Files</h3>
+        <p class="files"><a href="logo-options/07-deep-roundel/logo.svg"><code>logo-options/07-deep-roundel/logo.svg</code></a><br>
+        <a href="logo-options/07-deep-roundel/favicon-32.svg"><code>favicon-32.svg</code></a> ·
+        <a href="logo-options/07-deep-roundel/favicon-16.svg"><code>favicon-16.svg</code></a> (bigger pine core)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 08 · The Rising Cloud ──────────────────────────────────────── -->
+  <section class="option">
+    <div class="option-head">
+      <h2>08 — The Rising Cloud</h2>
+      <p class="rationale"><strong>A solid ink cloud with a pine arrow rising out of it.</strong>
+      The file going up — upload, sync, never finished. The arrowhead breaks the cloud&rsquo;s
+      silhouette, so the mark has a direction; no other option points anywhere.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>In the app header — light</h3>
+        <div class="mock">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="var(--hc-ink, #191612)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g><g fill="var(--hc-accent-strong, #166534)"><rect x="22.5" y="14" width="3" height="15" rx="1.5"/><path d="M24 6 L28.5 13 L19.5 13 Z"/></g></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>In the app header — dark</h3>
+        <div class="mock mock-dark">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="var(--hc-ink, #191612)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g><g fill="var(--hc-accent-strong, #166534)"><rect x="22.5" y="14" width="3" height="15" rx="1.5"/><path d="M24 6 L28.5 13 L19.5 13 Z"/></g></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>At favicon size &amp; as an app icon</h3>
+        <div class="sizes">
+          <div class="size"><img class="tile16" src="logo-options/08-rising-cloud/favicon-16.svg" width="16" height="16" alt="The Rising Cloud at 16 pixels"><span>16 px</span></div>
+          <div class="size"><img class="tile32" src="logo-options/08-rising-cloud/favicon-32.svg" width="32" height="32" alt="The Rising Cloud at 32 pixels"><span>32 px</span></div>
+          <div class="size"><img class="tile64" src="logo-options/08-rising-cloud/favicon-32.svg" width="64" height="64" alt="The Rising Cloud as an app icon"><span>app icon</span></div>
+          <div class="size"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="var(--hc-ink, #191612)"><circle cx="16" cy="25" r="8"/><circle cx="25" cy="19" r="9"/><circle cx="33" cy="26" r="7"/><rect x="8" y="25" width="32" height="11" rx="4"/></g><g fill="var(--hc-accent-strong, #166534)"><rect x="22.5" y="14" width="3" height="15" rx="1.5"/><path d="M24 6 L28.5 13 L19.5 13 Z"/></g></svg><span>mark, 48 px</span></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Files</h3>
+        <p class="files"><a href="logo-options/08-rising-cloud/logo.svg"><code>logo-options/08-rising-cloud/logo.svg</code></a><br>
+        <a href="logo-options/08-rising-cloud/favicon-32.svg"><code>favicon-32.svg</code></a> ·
+        <a href="logo-options/08-rising-cloud/favicon-16.svg"><code>favicon-16.svg</code></a> (bigger arrowhead)</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="round-div rejected">
+    <h2>Round 1 — rejected</h2>
+    <p>All four were rejected as cheap-looking thin line icons. Kept here only for comparison — do not pick these.</p>
+  </div>
+  <!-- ── 01 · The Orbit ─────────────────────────────────────────────── -->
+  <section class="option">
+    <div class="option-head">
+      <h2>01 — The Orbit</h2>
+      <p class="rationale"><strong>An open ring, never quite closed, with a pine dot riding the gap.</strong>
+      Sync as a continuous loop — always moving, never finished. The most abstract of the four; the
+      closest in spirit to Proton&rsquo;s core-and-ring.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>In the app header — light</h3>
+        <div class="mock">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="13" stroke="var(--hc-ink, #191612)" stroke-width="3.5" pathLength="100" stroke-dasharray="86 14" transform="rotate(-90 20 20)" stroke-linecap="round"/><circle cx="20" cy="7" r="3.4" fill="var(--hc-accent-strong, #166534)"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>In the app header — dark</h3>
+        <div class="mock mock-dark">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="13" stroke="var(--hc-ink, #191612)" stroke-width="3.5" pathLength="100" stroke-dasharray="86 14" transform="rotate(-90 20 20)" stroke-linecap="round"/><circle cx="20" cy="7" r="3.4" fill="var(--hc-accent-strong, #166534)"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>At favicon size &amp; as an app icon</h3>
+        <div class="sizes">
+          <div class="size"><img class="tile16" src="logo-options/01-orbit/favicon-16.svg" width="16" height="16" alt="The Orbit at 16 pixels"><span>16 px</span></div>
+          <div class="size"><img class="tile32" src="logo-options/01-orbit/favicon-32.svg" width="32" height="32" alt="The Orbit at 32 pixels"><span>32 px</span></div>
+          <div class="size"><img class="tile64" src="logo-options/01-orbit/favicon-32.svg" width="64" height="64" alt="The Orbit as an app icon"><span>app icon</span></div>
+          <div class="size"><svg width="48" height="48" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="13" stroke="var(--hc-ink, #191612)" stroke-width="3.5" pathLength="100" stroke-dasharray="86 14" transform="rotate(-90 20 20)" stroke-linecap="round"/><circle cx="20" cy="7" r="3.4" fill="var(--hc-accent-strong, #166534)"/></svg><span>mark, 48 px</span></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Files</h3>
+        <p class="files"><a href="logo-options/01-orbit/logo.svg"><code>logo-options/01-orbit/logo.svg</code></a><br>
+        <a href="logo-options/01-orbit/favicon-32.svg"><code>favicon-32.svg</code></a> ·
+        <a href="logo-options/01-orbit/favicon-16.svg"><code>favicon-16.svg</code></a> (heavier cut)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 02 · The Fold ──────────────────────────────────────────────── -->
+  <section class="option">
+    <div class="option-head">
+      <h2>02 — The Fold</h2>
+      <p class="rationale"><strong>A sheet of paper with its corner folded down; the fold is the pine accent.</strong>
+      The file itself — the most literal of the four, and the closest cousin to Drive&rsquo;s folded
+      triangle, but a rectangular sheet with text lines, not a triangle.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>In the app header — light</h3>
+        <div class="mock">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 5 H24 L31 12 V35 H11 Z" stroke="var(--hc-ink, #191612)" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 5 L31 12 H24 Z" fill="var(--hc-accent-strong, #166534)"/><path d="M15 21 H27" stroke="var(--hc-ink, #191612)" stroke-width="2" stroke-linecap="round"/><path d="M15 26 H24" stroke="var(--hc-ink, #191612)" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>In the app header — dark</h3>
+        <div class="mock mock-dark">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 5 H24 L31 12 V35 H11 Z" stroke="var(--hc-ink, #191612)" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 5 L31 12 H24 Z" fill="var(--hc-accent-strong, #166534)"/><path d="M15 21 H27" stroke="var(--hc-ink, #191612)" stroke-width="2" stroke-linecap="round"/><path d="M15 26 H24" stroke="var(--hc-ink, #191612)" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>At favicon size &amp; as an app icon</h3>
+        <div class="sizes">
+          <div class="size"><img class="tile16" src="logo-options/02-fold/favicon-16.svg" width="16" height="16" alt="The Fold at 16 pixels"><span>16 px</span></div>
+          <div class="size"><img class="tile32" src="logo-options/02-fold/favicon-32.svg" width="32" height="32" alt="The Fold at 32 pixels"><span>32 px</span></div>
+          <div class="size"><img class="tile64" src="logo-options/02-fold/favicon-32.svg" width="64" height="64" alt="The Fold as an app icon"><span>app icon</span></div>
+          <div class="size"><svg width="48" height="48" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 5 H24 L31 12 V35 H11 Z" stroke="var(--hc-ink, #191612)" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 5 L31 12 H24 Z" fill="var(--hc-accent-strong, #166534)"/><path d="M15 21 H27" stroke="var(--hc-ink, #191612)" stroke-width="2" stroke-linecap="round"/><path d="M15 26 H24" stroke="var(--hc-ink, #191612)" stroke-width="2" stroke-linecap="round"/></svg><span>mark, 48 px</span></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Files</h3>
+        <p class="files"><a href="logo-options/02-fold/logo.svg"><code>logo-options/02-fold/logo.svg</code></a><br>
+        <a href="logo-options/02-fold/favicon-32.svg"><code>favicon-32.svg</code></a> ·
+        <a href="logo-options/02-fold/favicon-16.svg"><code>favicon-16.svg</code></a> (one line only)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 · The H ─────────────────────────────────────────────────── -->
+  <section class="option">
+    <div class="option-head">
+      <h2>03 — The H</h2>
+      <p class="rationale"><strong>Two ink pillars joined by one pine crossbar — the initial is the mark.</strong>
+      No pictogram at all, MEGA-style: pure geometry, unmistakable at favicon size, and the only
+      option that works as a bare silhouette with no colour.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>In the app header — light</h3>
+        <div class="mock">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="9" y="8" width="5.5" height="24" rx="2.75" fill="var(--hc-ink, #191612)"/><rect x="25.5" y="8" width="5.5" height="24" rx="2.75" fill="var(--hc-ink, #191612)"/><rect x="9" y="17.5" width="22" height="5" rx="2.5" fill="var(--hc-accent-strong, #166534)"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>In the app header — dark</h3>
+        <div class="mock mock-dark">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="9" y="8" width="5.5" height="24" rx="2.75" fill="var(--hc-ink, #191612)"/><rect x="25.5" y="8" width="5.5" height="24" rx="2.75" fill="var(--hc-ink, #191612)"/><rect x="9" y="17.5" width="22" height="5" rx="2.5" fill="var(--hc-accent-strong, #166534)"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>At favicon size &amp; as an app icon</h3>
+        <div class="sizes">
+          <div class="size"><img class="tile16" src="logo-options/03-monogram/favicon-16.svg" width="16" height="16" alt="The H at 16 pixels"><span>16 px</span></div>
+          <div class="size"><img class="tile32" src="logo-options/03-monogram/favicon-32.svg" width="32" height="32" alt="The H at 32 pixels"><span>32 px</span></div>
+          <div class="size"><img class="tile64" src="logo-options/03-monogram/favicon-32.svg" width="64" height="64" alt="The H as an app icon"><span>app icon</span></div>
+          <div class="size"><svg width="48" height="48" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="9" y="8" width="5.5" height="24" rx="2.75" fill="var(--hc-ink, #191612)"/><rect x="25.5" y="8" width="5.5" height="24" rx="2.75" fill="var(--hc-ink, #191612)"/><rect x="9" y="17.5" width="22" height="5" rx="2.5" fill="var(--hc-accent-strong, #166534)"/></svg><span>mark, 48 px</span></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Files</h3>
+        <p class="files"><a href="logo-options/03-monogram/logo.svg"><code>logo-options/03-monogram/logo.svg</code></a><br>
+        <a href="logo-options/03-monogram/favicon-32.svg"><code>favicon-32.svg</code></a> ·
+        <a href="logo-options/03-monogram/favicon-16.svg"><code>favicon-16.svg</code></a> (heavier cut)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 04 · The Vault ─────────────────────────────────────────────── -->
+  <section class="option">
+    <div class="option-head">
+      <h2>04 — The Vault</h2>
+      <p class="rationale"><strong>An arch doorway on a baseline, with a pine keyhole at its centre.</strong>
+      Storage as safekeeping — a vault, not weather. The warmest, most architectural of the four;
+      the keyhole is the single pine moment.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>In the app header — light</h3>
+        <div class="mock">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 34 V19 A9 9 0 0 1 29 19 V34" stroke="var(--hc-ink, #191612)" stroke-width="3.5" stroke-linecap="round"/><path d="M7 34 H33" stroke="var(--hc-ink, #191612)" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="21" r="3" fill="var(--hc-accent-strong, #166534)"/><path d="M18.4 23.5 L21.6 23.5 L22.8 28.5 L17.2 28.5 Z" fill="var(--hc-accent-strong, #166534)"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>In the app header — dark</h3>
+        <div class="mock mock-dark">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 34 V19 A9 9 0 0 1 29 19 V34" stroke="var(--hc-ink, #191612)" stroke-width="3.5" stroke-linecap="round"/><path d="M7 34 H33" stroke="var(--hc-ink, #191612)" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="21" r="3" fill="var(--hc-accent-strong, #166534)"/><path d="M18.4 23.5 L21.6 23.5 L22.8 28.5 L17.2 28.5 Z" fill="var(--hc-accent-strong, #166534)"/></svg>
+          <span class="wordmark">HCloud</span>
+          <nav><span>My Files</span><span>Shared</span><span>Account</span></nav>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>At favicon size &amp; as an app icon</h3>
+        <div class="sizes">
+          <div class="size"><img class="tile16" src="logo-options/04-vault/favicon-16.svg" width="16" height="16" alt="The Vault at 16 pixels"><span>16 px</span></div>
+          <div class="size"><img class="tile32" src="logo-options/04-vault/favicon-32.svg" width="32" height="32" alt="The Vault at 32 pixels"><span>32 px</span></div>
+          <div class="size"><img class="tile64" src="logo-options/04-vault/favicon-32.svg" width="64" height="64" alt="The Vault as an app icon"><span>app icon</span></div>
+          <div class="size"><svg width="48" height="48" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 34 V19 A9 9 0 0 1 29 19 V34" stroke="var(--hc-ink, #191612)" stroke-width="3.5" stroke-linecap="round"/><path d="M7 34 H33" stroke="var(--hc-ink, #191612)" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="21" r="3" fill="var(--hc-accent-strong, #166534)"/><path d="M18.4 23.5 L21.6 23.5 L22.8 28.5 L17.2 28.5 Z" fill="var(--hc-accent-strong, #166534)"/></svg><span>mark, 48 px</span></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Files</h3>
+        <p class="files"><a href="logo-options/04-vault/logo.svg"><code>logo-options/04-vault/logo.svg</code></a><br>
+        <a href="logo-options/04-vault/favicon-32.svg"><code>favicon-32.svg</code></a> ·
+        <a href="logo-options/04-vault/favicon-16.svg"><code>favicon-16.svg</code></a> (dot-only keyhole)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="current">
+    <h2>For comparison — the previous live mark (not an option)</h2>
+    <p>11, the Chat Cloud: the live logo before 14, picked by you in round 3. A solid ink cloud
+    with a pine message tail. Superseded 27 Nov 2026 by the webp vector above.</p>
+    <div class="row">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="7" y="28.5" width="22" height="5" rx="2.5" fill="#191612"/><rect x="10.5" y="20" width="17" height="5" rx="2.5" fill="#191612"/><rect x="14" y="11.5" width="12" height="5" rx="2.5" fill="#191612"/><path d="M26.5 13.5 33 7M28 7h5v5" stroke="#166534" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span style="font-family: Georgia, 'Times New Roman', serif; font-size: 16px; font-weight: 600;">HCloud</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Ink &amp; Pine still governs the UI: warm paper #FAF8F5, solid ink #191612, one pine accent
+  (#166534 light / #22C55E dark), serif wordmark, no gradients anywhere in the interface.
+  The LOGO is the one exception, by your direct instruction: it is your glossy gradient
+  webp, vectorised. Files live in <code>logo-options/</code>; the live logo is
+  <code>src/components/Brand.tsx</code> and <code>public/favicon.svg</code> (14, Batch 4F).
+</footer>
+</body>
+</html>

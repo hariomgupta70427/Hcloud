@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <title>HCloud — The Fold (favicon)</title>
+  <rect width="40" height="40" rx="9" fill="#191612"/>
+  <path d="M11 5 H24 L31 12 V35 H11 Z" stroke="#FAF8F5" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M24 5 L31 12 H24 Z" fill="#22C55E"/>
+  <path d="M15 21 H27" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round"/>
+  <path d="M15 26 H24" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round"/>
+</svg>

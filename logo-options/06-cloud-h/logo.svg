@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>HCloud — The Cloud H</title>
+  <!-- Two heavy rounded pillars; the crossbar is not a bar but a solid pine
+       cloud, its bumps rising above the crossbar line. The initial and the
+       cloud are the same mark — read it either way. -->
+  <rect x="8" y="10" width="7" height="28" rx="3.5" fill="var(--hc-ink, #191612)"/>
+  <rect x="33" y="10" width="7" height="28" rx="3.5" fill="var(--hc-ink, #191612)"/>
+  <g fill="var(--hc-accent-strong, #166534)">
+    <circle cx="19.5" cy="26" r="4.5"/><circle cx="24" cy="20.5" r="6.5"/><circle cx="28.5" cy="26" r="4.5"/>
+    <rect x="15" y="26" width="18" height="4.5" rx="2.25"/>
+  </g>
+</svg>

@@ -1,11 +1,11 @@
 {
     "name": "HCloud",
     "short_name": "HCloud",
-    "description": "Unlimited Cloud Storage",
-    "start_url": "/",
+    "description": "Free cloud storage of your own — upload, stream and share files with no signup and no servers of ours.",
+    "start_url": "/app",
     "display": "standalone",
-    "background_color": "#0a0a0b",
-    "theme_color": "#6366f1",
+    "background_color": "#121110",
+    "theme_color": "#191612",
     "orientation": "portrait-primary",
     "icons": [
         {
