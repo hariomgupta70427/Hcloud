@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HCloud</string>
+    <string name="title_activity_main">HCloud</string>
+    <string name="package_name">com.hcloud.app</string>
+    <string name="custom_url_scheme">com.hcloud.app</string>
+</resources>

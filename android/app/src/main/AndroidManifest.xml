@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        allowBackup=false and the extraction rules below are a privacy requirement,
+        not tidiness: the WebView's IndexedDB holds the Telegram auth key. An Android
+        auto-backup or device transfer would copy that key off the device, which is
+        exactly the promise HCloud makes it will not do.
+    -->
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:name=".MainActivity"
+            android:label="@string/title_activity_main"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!--
+                Deep links (Phase 2, Track A): a tapped
+                https://hcloud.pages.dev/app/share/* or /app/files/* link opens the
+                app on that in-app route (nativeShell.ts appUrlToInAppPath), instead
+                of a browser tab. This is the plain intent-filter form, not verified
+                App Links: `autoVerify` is set so the system will verify it once
+                /.well-known/assetlinks.json is served with the signing-key
+                fingerprint (blocked until the first signed AAB exists — see
+                docs/STORE-ANDROID.md), but until then the app still appears in the
+                chooser for these links. No other path is claimed: landing-page
+                and /privacy links stay in the browser.
+            -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="hcloud.pages.dev" android:pathPrefix="/app/share" />
+                <data android:scheme="https" android:host="hcloud.pages.dev" android:pathPrefix="/app/files" />
+            </intent-filter>
+
+        </activity>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"></meta-data>
+        </provider>
+    </application>
+
+    <!-- Permissions: network only. No storage, contacts, SMS, location or camera. -->
+
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>

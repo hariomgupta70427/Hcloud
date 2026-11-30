@@ -1,0 +1,43 @@
+name: Windows release
+
+# Stage E release pipeline. Runs on tag `win-v*` (e.g. win-v1.0.0) or a manual
+# dispatch. tauri-action runs the configured beforeBuildCommand (`npm run build`,
+# which includes the bundle-secret gate), then builds and bundles the NSIS
+# installer from src-tauri and attaches it to the GitHub Release for the tag.
+#
+# The shell owns no Rust logic (src-tauri/src/main.rs is the stock generated
+# entry); all behaviour lives in the web build.
+
+on:
+  push:
+    tags: ['win-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      # WebView2 runtime is preinstalled on windows-latest runners; the NSIS
+      # bundler needs no extra tooling.
+      - run: npm ci
+
+      - uses: tauri-apps/tauri-action@v0.5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          appDir: './src-tauri'

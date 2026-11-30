@@ -1,0 +1,20 @@
+[package]
+name = "hcloud-s2-s3-spike"
+version = "0.1.0"
+description = "HCloud Phase 0 spike: S2 Tauri Service Worker probe + S3 mtcute-in-Tauri proof"
+authors = ["HCloud"]
+edition = "2021"
+
+[build-dependencies]
+# NOTE: tauri-build versions on its own line — 2.7.6 is the companion of
+# tauri 2.12.7 (there is no tauri-build 2.12.x). The CVE-2026-42184 pin
+# (>=2.12.7) applies to the `tauri` runtime crate below.
+tauri-build = { version = "=2.7.6", features = [] }
+
+[dependencies]
+tauri = { version = "=2.12.7", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev]
+incremental = true

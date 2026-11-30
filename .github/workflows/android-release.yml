@@ -1,0 +1,105 @@
+name: Android release
+
+# Stage D release pipeline. Runs on tag `android-v*` (e.g. android-v1.2.0) or a
+# manual dispatch. Produces a debug APK always, and signed release APK + AAB
+# when the keystore secrets are configured. The keystore itself is stored as a
+# base64 GitHub secret and decoded at build time only; it never enters the repo
+# or the workflow file.
+#
+# Versioning: tag `android-v1.2.3` -> versionName 1.2.3, versionCode = run number.
+
+on:
+  push:
+    tags: ['android-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+          sdk-version: '36'
+
+      - name: Derive version from tag
+        if: ${{ startsWith(github.ref, 'refs/tags/android-v') }}
+        run: |
+          echo "VERSION_NAME=${GITHUB_REF_NAME#android-v}" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=${{ github.run_number }}" >> "$GITHUB_ENV"
+
+      # The web build IS the app; gradle only packages dist/ plus the Capacitor
+      # bridge. build also runs the typecheck and the bundle-secret gate.
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+
+      - name: Decode release keystore
+        if: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/hcloud-release.keystore"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/hcloud-release.keystore" >> "$GITHUB_ENV"
+
+      - name: Assemble debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Assemble release APK
+        if: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Bundle release AAB
+        if: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew bundleRelease --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
+        with:
+          name: android-release
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 90
+
+      - name: Publish GitHub Release
+        if: ${{ startsWith(github.ref, 'refs/tags/android-v') && secrets.ANDROID_KEYSTORE_B64 != '' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/bundle/release/app-release.aab
+          generate_release_notes: true

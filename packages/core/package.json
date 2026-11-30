@@ -1,0 +1,14 @@
+{
+  "name": "@hcloud/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HCloud's pure decision layer: oplog, reconcile, rangeMath, openMode, contentHash, fileManifest, parentId, fileTypes, mediaFailure, destructiveOps. No mtcute, no IndexedDB, no DOM — shared verbatim by web, Android (Capacitor) and Windows (Tauri).",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "license": "UNLICENSED"
+}

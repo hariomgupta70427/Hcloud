@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm test
+
+      - run: npm run lint
+
+      # build runs check:secrets (fails on any secret in dist/)
+      - run: npm run build
+
+      # §23: no GPL/AGPL in any shipped build
+      - run: npm run check:licenses
+
+      # dependency vulnerabilities; high+ fails the build
+      - run: npm audit --audit-level=high
+
+  # The Tauri shell must keep compiling on every push. Runs on Windows because
+  # wry needs WebView2/MSVC there; on Linux it would need webkit2gtk dev libs.
+  tauri-check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # frontendDist must exist for tauri-build codegen
+      - run: npm ci
+      - run: npm run build
+
+      - run: cargo check --manifest-path src-tauri/Cargo.toml

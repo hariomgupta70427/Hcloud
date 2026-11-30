@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HCloud S2/S3 Spike</title>
+    <style>
+      body { font-family: ui-monospace, monospace; margin: 24px; background: #fff; color: #111; }
+      h1 { font-size: 18px; }
+      .pass { color: #0a7a2f; font-weight: bold; }
+      .fail { color: #b00020; font-weight: bold; }
+      .info { color: #555; }
+      pre { background: #f4f4f4; padding: 12px; white-space: pre-wrap; word-break: break-word; }
+      #status { font-size: 20px; margin: 12px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>HCloud Phase 0 — S2 (Service Worker) + S3 (mtcute-in-Tauri) spike</h1>
+    <p class="info">No Telegram sign-in. No real credentials. No Telegram network calls.
+    Placeholder apiId/apiHash only; the client is never connected.</p>
+    <div id="status">Running…</div>
+    <pre id="log"></pre>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
